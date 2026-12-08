@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ForsH VeriText v2.4 — Studio Forensik Teks &amp; Karya Ilmiah (ID &amp; EN)</title>
+<title>ForsH VeriText v2.5 — Studio Forensik Teks &amp; Karya Ilmiah (ID &amp; EN)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -227,7 +227,7 @@
       <div class="mark">FH</div>
       <div>
         <span class="brand-name">ForsH VeriText</span>
-        <span class="brand-sub">v2.4 &middot; ID &amp; EN</span>
+        <span class="brand-sub">v2.5 &middot; ID &amp; EN</span>
       </div>
     </div>
 
@@ -365,6 +365,42 @@
               Mengacu pada uji 800.000 dokumen manusia asli (standar Turnitin), detektor statistik wajar memunculkan <em>noise</em> kecil <strong>1%–20%</strong> pada tulisan ilmiah yang rapi. Karena itu, skor di bawah <strong>20%–25%</strong> dikategorikan <strong>Aman &middot; Tulisan Manusia</strong> dan bukan bukti penulisan AI.
             </div>
           </details>
+          <div class="controls" style="margin-top:14px">
+            <button class="btn-primary" style="flex:1;justify-content:center" onclick="runQuickParaphraseCompare()">
+              <svg viewBox="0 0 24 24"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/></svg>
+              Parafrase &amp; Bandingkan (Sebelum &rarr; Sesudah)
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BEFORE vs AFTER COMPARISON PANEL -->
+    <div class="sheet hidden" id="comparePanel" style="margin-top:20px">
+      <div class="sheet-bar">
+        <span class="sheet-title">Perbandingan Sebelum &amp; Sesudah Parafrase</span>
+        <div class="controls">
+          <span class="chip low mono" id="cmpDeltaBadge">Skor turun: 0%</span>
+          <button class="btn" onclick="sendAfterToRewrite()">Edit Gaya Lanjutan</button>
+          <button class="btn-primary" onclick="copyWithFeedback('cmpAfterText', this)">Salin Hasil Sesudah</button>
+        </div>
+      </div>
+      <div class="sheet-body">
+        <div class="workspace-2">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:12.5px">
+              <strong>Sebelum (Asli)</strong>
+              <span class="chip high mono" id="cmpBeforeScore">0% AI</span>
+            </div>
+            <div class="proofread" id="cmpBeforeBox" style="margin-top:0;max-height:240px"></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:12.5px">
+              <strong>Sesudah Parafrase (Natural)</strong>
+              <span class="chip low mono" id="cmpAfterScore">0% AI</span>
+            </div>
+            <textarea id="cmpAfterText" class="manuscript" style="min-height:240px;border:1px solid var(--border);border-radius:8px;padding:14px 16px;font-size:14.5px"></textarea>
+          </div>
         </div>
       </div>
     </div>
@@ -812,7 +848,8 @@ function runDetect() {
   document.getElementById('barAI').style.width = pAI + '%'; document.getElementById('barBlend').style.width = pBlend + '%'; document.getElementById('barHuman').style.width = pHuman + '%';
   document.getElementById('pctAI').textContent = pAI + '%'; document.getElementById('pctBlend').textContent = pBlend + '%'; document.getElementById('pctHuman').textContent = pHuman + '%';
 
-  let pRaw = Math.max(0.01, Math.min(0.98, (phraseScore * 0.42 + tortScore * 0.28 + burstAI * 0.18 + lexAI * 0.12) / 100));
+  const baseComb = Math.min(98, phraseScore * 0.55 + burstAI * 0.20 + lexAI * 0.10 + (pAI + pBlend * 0.5) * 0.35 + tortScore * 0.40);
+  let pRaw = Math.max(0.01, Math.min(0.98, baseComb / 100));
   let z = Math.log(pRaw / (1 - pRaw)) - deltaLogit;
   if (N < 100) z = Math.sqrt(N / 100) * z;
   let finalPct = Math.round((1 / (1 + Math.exp(-z))) * 100);
@@ -926,12 +963,107 @@ function loadPlagSample() {
 
 // ================= TAB 3: REWRITE MULTI-GAYA =================
 const STYLE_RULES = {
-  academic: { label: "Academic (Ilmiah)", swaps: [[/\btapi\b/gi,"namun"],[/\bcuma\b/gi,"hanya"],[/\bbanget\b/gi,"secara signifikan"]] },
-  formal: { label: "Formal", swaps: [[/\bcuma\b/gi,"hanya"],[/\bbanget\b/gi,"sangat"],[/\bgue\b/gi,"saya"]] },
-  semiformal: { label: "Semi-Formal", swaps: [[/\bgue\b/gi,"saya"],[/\bdi era digital yang terus berkembang/gi,"Saat ini"]] },
-  natural: { label: "Natural Manusia", swaps: [[/\bselain itu, /gi,"Di samping itu, "],[/\boleh karena itu, /gi,"Karena itu, "],[/\bnamun demikian, /gi,"Meski begitu, "]] },
-  caveman: { label: "Ringkas (Padat)", swaps: [[/\bpada dasarnya, /gi,""],[/\bperlu dicatat bahwa /gi,""],[/\btidak dapat dipungkiri bahwa /gi,""]] }
+  academic: {
+    label: "Academic (Ilmiah)",
+    swaps: [[/\btapi\b/gi,"namun"],[/\bcuma\b/gi,"hanya"],[/\bbanget\b/gi,"secara signifikan"],[/\bmelihat\b/gi,"mengobservasi"],[/\bmemeriksa\b/gi,"memverifikasi"],[/\bmembantu\b/gi,"memfasilitasi"],[/\bmembuat\b/gi,"merancang"],[/\bmenunjukkan\b/gi,"mengindikasikan"]]
+  },
+  formal: {
+    label: "Formal",
+    swaps: [[/\bcuma\b/gi,"hanya"],[/\bbanget\b/gi,"sangat"],[/\bgue\b/gi,"saya"],[/\btapi\b/gi,"namun"],[/\bsaat ini\b/gi,"pada saat ini"],[/\bkarena itu\b/gi,"oleh karena itu"],[/\bmengobservasi\b/gi,"mengamati"],[/\bmemfasilitasi\b/gi,"mendukung"]]
+  },
+  semiformal: {
+    label: "Semi-Formal",
+    swaps: [[/\bgue\b/gi,"saya"],[/\boleh karena itu\b/gi,"karena itu"],[/\bnamun demikian\b/gi,"meski begitu"],[/\bmengobservasi\b/gi,"melihat"],[/\bmemfasilitasi\b/gi,"membantu"],[/\bmemverifikasi\b/gi,"mengecek"],[/\bmerancang\b/gi,"membuat"],[/\bsecara signifikan\b/gi,"cukup besar"]]
+  },
+  natural: {
+    label: "Natural Manusia",
+    swaps: [[/\bselain itu, /gi,"Di samping itu, "],[/\boleh karena itu, /gi,"Karena itu, "],[/\bnamun demikian, /gi,"Meski begitu, "],[/\bsecara keseluruhan, /gi,"Singkatnya, "],[/\bmengobservasi\b/gi,"melihat"],[/\bmemfasilitasi\b/gi,"membantu"],[/\bsecara signifikan\b/gi,"dengan jelas"],[/\bmengindikasikan\b/gi,"menunjukkan"]]
+  },
+  caveman: {
+    label: "Ringkas (Padat)",
+    swaps: [[/\bpada dasarnya, /gi,""],[/\bperlu dicatat bahwa /gi,""],[/\btidak dapat dipungkiri bahwa /gi,""],[/\bhal ini menunjukkan bahwa /gi,"Artinya, "],[/\bsecara keseluruhan, dapat disimpulkan bahwa /gi,"Intinya, "],[/\boleh karena itu, /gi,"Maka, "],[/\bnamun demikian, /gi,"Namun, "]]
+  }
 };
+
+function computeScoreOnly(raw) {
+  const s0 = sanitizeStage0(raw);
+  const s1 = excludeStructural(s0.text, {exBib: true, exQuote: true});
+  const prose = s1.text.trim();
+  const words = prose.toLowerCase().match(/[a-z0-9\u00C0-\u024F']+/g) || [];
+  const sentences = prose.split(/(?<=[.!?])\s+/).map(s => s.trim()).filter(Boolean);
+  const N = words.length;
+  if (N < 30) return 0;
+  const { llm, tort, wl } = getLangData();
+  const lower = prose.toLowerCase();
+  let llmWeight = 0, llmCount = 0;
+  llm.forEach(p => { const m = lower.match(new RegExp('\\b' + escapeRe(p.phrase) + '\\b', 'gi')); if (m) { llmWeight += p.weight * m.length; llmCount += m.length; } });
+  const phraseScore = Math.min(100, Math.round((llmWeight / Math.max(1, N / 28)) * 20));
+  let tortScoreRaw = 0, tortCount = 0;
+  tort.forEach(p => { const m = lower.match(new RegExp('\\b' + escapeRe(p.phrase) + '\\b', 'gi')); if (m) { tortScoreRaw += (p.risk === 'high' ? 38 : 14) * m.length; tortCount += m.length; } });
+  const tortScore = Math.min(100, Math.round(tortScoreRaw));
+  const lens = sentences.map(s => (s.match(/\S+/g) || []).length);
+  let burstAI = 30;
+  if (lens.length >= 3) {
+    const mean = lens.reduce((a,b)=>a+b, 0) / lens.length;
+    const sd = Math.sqrt(lens.reduce((a,b)=>a + Math.pow(b - mean, 2), 0) / lens.length);
+    const cv = sd / Math.max(1, mean);
+    const openers = sentences.map(s => (s.toLowerCase().match(/^[a-z0-9']+/) || [''])[0]);
+    const opRatio = new Set(openers).size / Math.max(1, openers.length);
+    burstAI = Math.round(Math.max(0, Math.min(100, (0.55 - cv) / 0.38 * 100)) * 0.72 + Math.max(0, Math.min(100, (1 - opRatio) * 140)) * 0.28);
+  }
+  const lexAI = Math.round(Math.max(0, Math.min(100, (0.80 - computeMATTR(words, 50)) / 0.30 * 100)));
+  let wlHits = 0, wlTokens = 0, wlScan = lower;
+  wl.forEach(phrase => { const re = new RegExp('\\b' + escapeRe(phrase) + '\\b', 'gi'); if (re.test(wlScan)) { wlHits++; wlTokens += phrase.split(/\s+/).length; wlScan = wlScan.replace(re, ' '); } });
+  const deltaLogit = Math.min((wlTokens / Math.max(1, N)) > 0.25 ? 0.36 : 0.90, 0.18 * wlHits);
+  let cAI = 0, cBlend = 0;
+  sentences.forEach(sent => {
+    const sl = sent.toLowerCase(); let sScore = 0;
+    llm.forEach(p => { if (new RegExp('\\b' + escapeRe(p.phrase) + '\\b', 'i').test(sl)) sScore += p.weight * 14; });
+    tort.forEach(p => { if (new RegExp('\\b' + escapeRe(p.phrase) + '\\b', 'i').test(sl)) sScore += (p.risk === 'high' ? 65 : 28); });
+    if (wl.some(w => new RegExp('\\b' + escapeRe(w) + '\\b', 'i').test(sl))) sScore = Math.max(0, sScore - 18);
+    if (sScore >= 52) cAI++; else if (sScore >= 22) cBlend++;
+  });
+  const totS = Math.max(1, sentences.length);
+  const pAI = Math.round(cAI / totS * 100), pBlend = Math.round(cBlend / totS * 100);
+  const baseComb = Math.min(98, phraseScore * 0.55 + burstAI * 0.20 + lexAI * 0.10 + (pAI + pBlend * 0.5) * 0.35 + tortScore * 0.40);
+  let pRaw = Math.max(0.01, Math.min(0.98, baseComb / 100));
+  let z = Math.log(pRaw / (1 - pRaw)) - deltaLogit;
+  if (N < 100) z = Math.sqrt(N / 100) * z;
+  let finalPct = Math.round((1 / (1 + Math.exp(-z))) * 100);
+  if (llmCount === 0 && tortCount === 0 && finalPct < 15) finalPct = Math.max(0, finalPct - 6);
+  return finalPct;
+}
+
+function runQuickParaphraseCompare() {
+  const raw = document.getElementById('inputText').value.trim();
+  if (!raw || isStructuredCodeOrJson(raw)) return;
+  const beforeScore = computeScoreOnly(raw);
+  let out = raw;
+  const { llm, tort } = getLangData();
+  [...tort, ...llm].forEach(p => { out = out.replace(new RegExp(escapeRe(p.phrase), 'gi'), p.suggest); });
+  EYDV_ID.forEach(e => { out = out.replace(new RegExp('\\b' + escapeRe(e.salah) + '\\b', 'gi'), e.baku); });
+  WORDY_ID.forEach(w => { out = out.replace(new RegExp('\\b' + escapeRe(w.wordy) + '\\b', 'gi'), w.concise); });
+  STYLE_RULES.natural.swaps.forEach(([re, rep]) => { out = out.replace(re, rep); });
+  out = out.replace(/\s{2,}/g, ' ').replace(/\s+([.,!?])/g, '$1').replace(/,\s*,/g, ',').trim();
+  const afterScore = computeScoreOnly(out);
+  const diff = beforeScore - afterScore;
+
+  document.getElementById('comparePanel').classList.remove('hidden');
+  document.getElementById('cmpBeforeScore').textContent = beforeScore + '% AI';
+  document.getElementById('cmpAfterScore').textContent = afterScore + '% AI';
+  document.getElementById('cmpDeltaBadge').textContent = diff > 0 ? `Skor turun -${diff}%` : `Perubahan ${diff}%`;
+  document.getElementById('cmpBeforeBox').innerHTML = LAST_DETECT_HTML.sentence || escapeHtml(raw);
+  document.getElementById('cmpAfterText').value = out;
+  document.getElementById('comparePanel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function sendAfterToRewrite() {
+  const txt = document.getElementById('cmpAfterText').value.trim();
+  if (txt) document.getElementById('rwInput').value = txt;
+  const rwBtn = document.querySelectorAll('.nav-btn')[2];
+  switchTab('rewrite', rwBtn);
+  runRewrite();
+}
 function selectStyle(st, btn) { SELECTED_STYLE = st; document.querySelectorAll('#stylePills button').forEach(b => b.classList.remove('active-pill')); btn.classList.add('active-pill'); document.getElementById('rwStyleLabel').textContent = STYLE_RULES[st].label; if (document.getElementById('rwInput').value.trim()) runRewrite(); }
 function pullFromDetector() { const txt = document.getElementById('inputText').value.trim(); if (txt) { document.getElementById('rwInput').value = txt; runRewrite(); } }
 function runRewrite() {
