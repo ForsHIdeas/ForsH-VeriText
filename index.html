@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ForsH VeriText v2.1 — Editorial Forensic Studio (ID & EN)</title>
+<style>
+  :root {
+    --bg: #f6f5f0;
+    --surface: #ffffff;
+    --surface-2: #efede6;
+    --ink: #161618;
+    --ink-2: #4a4a52;
+    --ink-3: #787882;
+    --border: rgba(22, 22, 24, 0.09);
+    --border-strong: rgba(22, 22, 24, 0.16);
+    --accent: #b91c28;
+    --accent-soft: rgba(185, 28, 40, 0.09);
+    --amber: #a16207;
+    --amber-soft: rgba(202, 138, 4, 0.13);
+    --green: #15803d;
+    --green-soft: rgba(21, 128, 61, 0.11);
+    --blue: #0369a1;
+    --blue-soft: rgba(3, 105, 161, 0.10);
+    --btn-bg: #161618;
+    --btn-ink: #ffffff;
+    --shadow: 0 1px 2px rgba(22, 22, 24, 0.04), 0 4px 16px rgba(22, 22, 24, 0.03);
+    --radius: 10px;
+  }
+  [data-theme="dark"] {
+    --bg: #101012;
+    --surface: #17171a;
+    --surface-2: #1f1f24;
+    --ink: #f3f2ee;
+    --ink-2: #a8a7b0;
+    --ink-3: #71717a;
+    --border: rgba(243, 242, 238, 0.08);
+    --border-strong: rgba(243, 242, 238, 0.16);
+    --accent: #e5484d;
+    --accent-soft: rgba(229, 72, 77, 0.16);
+    --amber: #eab308;
+    --amber-soft: rgba(234, 179, 8, 0.15);
+    --green: #34d399;
+    --green-soft: rgba(52, 211, 153, 0.14);
+    --blue: #38bdf8;
+    --blue-soft: rgba(56, 189, 248, 0.14);
+    --btn-bg: #f3f2ee;
+    --btn-ink: #101012;
+    --shadow: none;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Layout: Quiet Top Bar + Workspace */
+  .topbar {
+    position: sticky; top: 0; z-index: 20;
+    height: 60px; padding: 0 28px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .mark {
+    width: 30px; height: 30px; border-radius: 7px;
+    background: var(--ink); color: var(--surface);
+    display: grid; place-items: center;
+    font-weight: 800; font-size: 12px; letter-spacing: 0.04em;
+    position: relative;
+  }
+  .mark::after {
+    content: ""; position: absolute; bottom: 4px; left: 7px; right: 7px;
+    height: 2px; background: var(--accent); border-radius: 2px;
+  }
+  .brand-title { font-weight: 700; font-size: 15px; letter-spacing: -0.02em; }
+  .brand-ver {
+    font-family: ui-monospace, Consolas, monospace; font-size: 11px;
+    color: var(--ink-3); margin-left: 6px; font-weight: 500;
+  }
+
+  .nav-pills {
+    display: flex; align-items: center; gap: 4px;
+    background: var(--surface-2); padding: 4px; border-radius: 9px;
+    border: 1px solid var(--border);
+  }
+  .nav-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    height: 32px; padding: 0 12px; border-radius: 6px;
+    border: none; background: transparent; color: var(--ink-2);
+    font-size: 13px; font-weight: 500; cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+  }
+  .nav-btn svg { width: 15px; height: 15px; stroke: currentColor; stroke-width: 1.6; fill: none; }
+  .nav-btn:hover { color: var(--ink); }
+  .nav-btn.active {
+    background: var(--surface); color: var(--ink); font-weight: 600;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+  }
+
+  .top-actions { display: flex; align-items: center; gap: 8px; }
+  .icon-btn {
+    height: 34px; padding: 0 10px; border-radius: 7px;
+    border: 1px solid var(--border-strong); background: var(--surface);
+    color: var(--ink-2); display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12.5px; font-weight: 500; cursor: pointer;
+  }
+  .icon-btn:hover { color: var(--ink); border-color: var(--ink-3); }
+  .icon-btn svg { width: 15px; height: 15px; stroke: currentColor; stroke-width: 1.6; fill: none; }
+
+  .container { max-width: 1240px; margin: 0 auto; padding: 24px 28px 56px; }
+  .page-head {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 16px; margin-bottom: 20px; flex-wrap: wrap;
+  }
+  .page-head h1 {
+    margin: 0; font-family: Georgia, "Times New Roman", serif;
+    font-size: 24px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2;
+  }
+  .page-head p { margin: 4px 0 0; color: var(--ink-2); font-size: 13.5px; }
+
+  .workspace { display: grid; grid-template-columns: 1.35fr 0.95fr; gap: 20px; align-items: start; }
+  .workspace-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+  @media (max-width: 960px) {
+    .topbar { height: auto; padding: 12px 16px; flex-wrap: wrap; }
+    .container { padding: 16px 16px 48px; }
+    .workspace, .workspace-2 { grid-template-columns: 1fr; }
+  }
+
+  /* Surfaces */
+  .sheet {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden;
+  }
+  .sheet-bar {
+    padding: 12px 18px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap; background: var(--surface);
+  }
+  .sheet-title {
+    font-size: 13px; font-weight: 600; color: var(--ink);
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .sheet-body { padding: 20px; }
+
+  .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  select, input[type="text"] {
+    height: 32px; padding: 0 10px; border-radius: 7px;
+    border: 1px solid var(--border-strong); background: var(--surface);
+    color: var(--ink); font-size: 12.5px; font-family: inherit;
+  }
+  .btn {
+    height: 32px; padding: 0 12px; border-radius: 7px;
+    border: 1px solid var(--border-strong); background: var(--surface);
+    color: var(--ink-2); font-size: 12.5px; font-weight: 500;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    transition: border-color 0.15s, color 0.15s, background 0.15s;
+  }
+  .btn:hover { color: var(--ink); border-color: var(--ink-3); }
+  .btn-primary {
+    height: 34px; padding: 0 16px; border-radius: 7px;
+    border: 1px solid var(--btn-bg); background: var(--btn-bg); color: var(--btn-ink);
+    font-size: 13px; font-weight: 600; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 7px;
+  }
+  .btn-primary:hover { opacity: 0.9; }
+  .btn-primary svg, .btn svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 1.7; fill: none; }
+
+  .manuscript {
+    width: 100%; min-height: 310px; border: none; outline: none; resize: vertical;
+    padding: 20px 22px; background: var(--surface); color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif; font-size: 15.5px; line-height: 1.78;
+  }
+  .manuscript::placeholder { color: var(--ink-3); font-family: inherit; font-style: italic; }
+
+  .sheet-foot {
+    padding: 10px 18px; border-top: 1px solid var(--border);
+    background: var(--surface-2);
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--ink-2);
+  }
+  .mono { font-family: ui-monospace, Consolas, monospace; font-variant-numeric: tabular-nums; }
+
+  /* Moment 1: Precision Gauge Card */
+  .gauge-wrap {
+    display: flex; align-items: center; gap: 20px;
+    padding-bottom: 18px; margin-bottom: 18px; border-bottom: 1px solid var(--border);
+  }
+  .gauge-svg { width: 112px; height: 74px; flex-shrink: 0; }
+  .gauge-track { fill: none; stroke: var(--surface-2); stroke-width: 9; stroke-linecap: round; }
+  .gauge-fill { fill: none; stroke: var(--accent); stroke-width: 9; stroke-linecap: round; transition: stroke-dashoffset 0.45s cubic-bezier(.22,1,.36,1), stroke 0.25s; }
+  .gauge-num { font-size: 22px; font-weight: 700; fill: var(--ink); font-family: ui-monospace, Consolas, monospace; }
+  .verdict-title { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 4px; }
+  .verdict-sub { font-size: 12.5px; color: var(--ink-2); margin: 0; }
+
+  .status-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 3px 9px; border-radius: 6px; font-size: 11.5px; font-weight: 600;
+    border: 1px solid transparent;
+  }
+  .chip .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .chip.low { background: var(--green-soft); color: var(--green); }
+  .chip.mid { background: var(--amber-soft); color: var(--amber); }
+  .chip.high { background: var(--accent-soft); color: var(--accent); }
+  .chip.info { background: var(--blue-soft); color: var(--blue); }
+
+  .signal-row { margin-bottom: 12px; }
+  .signal-head { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 5px; }
+  .signal-head span:first-child { color: var(--ink-2); }
+  .signal-head span:last-child { font-weight: 600; font-family: ui-monospace, Consolas, monospace; }
+  .meter { height: 5px; background: var(--surface-2); border-radius: 99px; overflow: hidden; }
+  .meter > div { height: 100%; background: var(--ink); border-radius: 99px; transition: width 0.35s ease; }
+  .meter.accent > div { background: var(--accent); }
+  .meter.amber > div { background: var(--amber); }
+
+  /* Moment 2: Editorial Red-Pen Manuscript Preview */
+  .proofread {
+    margin-top: 16px; padding: 16px 18px; border-radius: 8px;
+    background: var(--bg); border: 1px solid var(--border);
+    font-family: Georgia, "Times New Roman", serif; font-size: 14.5px; line-height: 1.8;
+    max-height: 260px; overflow-y: auto; white-space: pre-wrap;
+  }
+  mark.ai-hit {
+    background: var(--accent-soft); color: var(--ink);
+    border-bottom: 2px solid var(--accent); padding: 1px 2px; border-radius: 2px;
+  }
+  mark.para-hit {
+    background: var(--amber-soft); color: var(--ink);
+    border-bottom: 2px solid var(--amber); padding: 1px 2px; border-radius: 2px;
+  }
+  mark.wl-hit {
+    background: var(--green-soft); color: var(--ink);
+    border-bottom: 1.5px dashed var(--green); padding: 1px 2px; border-radius: 2px;
+  }
+
+  .legend {
+    display: flex; gap: 14px; flex-wrap: wrap; font-size: 11.5px; color: var(--ink-2);
+    margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border);
+  }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .swatch { width: 10px; height: 3px; border-radius: 2px; display: inline-block; }
+
+  .footnote {
+    margin-top: 14px; font-size: 12px; color: var(--ink-3);
+    padding: 10px 12px; border-left: 2px solid var(--accent); background: var(--surface-2); border-radius: 0 6px 6px 0;
+  }
+
+  .list-clean { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .list-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10px 14px; border-bottom: 1px solid var(--border); font-size: 13px;
+  }
+  .list-row:last-child { border-bottom: none; }
+
+  .code-block {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+    padding: 14px; font-family: ui-monospace, Consolas, monospace; font-size: 12.2px;
+    line-height: 1.6; white-space: pre-wrap; color: var(--ink);
+  }
+  label.chk { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--ink-2); cursor: pointer; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="mark">FH</div>
+    <div>
+      <span class="brand-title">ForsH VeriText</span>
+      <span class="brand-ver">v2.1</span>
+    </div>
+  </div>
+
+  <nav class="nav-pills" aria-label="Workspace">
+    <button class="nav-btn active" onclick="switchTab('detect', this)">
+      <svg viewBox="0 0 24 24"><path d="M12 3l8 4v6c0 5-3.5 7.5-8 8-4.5-.5-8-3-8-8V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
+      AI Detector
+    </button>
+    <button class="nav-btn" onclick="switchTab('plag', this)">
+      <svg viewBox="0 0 24 24"><rect x="4" y="4" width="11" height="14" rx="2"/><path d="M9 20h9a2 2 0 0 0 2-2V8"/></svg>
+      Cek Plagiarisme
+    </button>
+    <button class="nav-btn" onclick="switchTab('paraphrase', this)">
+      <svg viewBox="0 0 24 24"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/></svg>
+      Pembersih Frasa
+    </button>
+    <button class="nav-btn" onclick="switchTab('kti', this)">
+      <svg viewBox="0 0 24 24"><path d="M6 4h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M14 4v5h5"/><path d="M8 13h8M8 17h5"/></svg>
+      KTI / KIR Studio
+    </button>
+  </nav>
+
+  <div class="top-actions">
+    <button class="icon-btn" onclick="toggleTheme()" id="themeBtn" title="Ganti Tema Kertas / Gelap">
+      <svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <span>Mode Gelap</span>
+    </button>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- TAB 1: AI DETECTOR -->
+  <section id="tab-detect">
+    <div class="page-head">
+      <div>
+        <h1>Pemeriksaan Stilometri &amp; Keaslian Naskah</h1>
+        <p>Kalibrasi 5-tahap anti-salah-tuduh untuk KTI/KIR Bahasa Indonesia &amp; Inggris, berjalan 100% lokal di peramban.</p>
+      </div>
+      <div class="controls">
+        <select id="langSelect">
+          <option value="auto">Bahasa: Auto (ID + EN)</option>
+          <option value="id">Indonesia</option>
+          <option value="en">English</option>
+        </select>
+        <button class="btn-primary" onclick="runDetect()">
+          <svg viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          Analisis Naskah
+        </button>
+      </div>
+    </div>
+
+    <div class="workspace">
+      <div class="sheet">
+        <div class="sheet-bar">
+          <span class="sheet-title">Lembar Naskah</span>
+          <div class="controls">
+            <button class="btn" onclick="loadSample('human_id')">Contoh KTI Manusia</button>
+            <button class="btn" onclick="loadSample('ai_id')">Contoh AI (ID)</button>
+            <button class="btn" onclick="loadSample('tortured_en')">Contoh Tortured (EN)</button>
+          </div>
+        </div>
+        <textarea id="inputText" class="manuscript" placeholder="Tempel naskah KTI atau KIR di sini (minimal 50 kata prosa bersih, disarankan 100+ kata)..."></textarea>
+        <div class="sheet-foot">
+          <span class="mono" id="basicStats">0 kata &middot; 0 kalimat &middot; 0 paragraf</span>
+          <div class="controls">
+            <button class="btn" onclick="document.getElementById('jsonFile').click()">Impor Pola JSON</button>
+            <input type="file" id="jsonFile" accept=".json" class="hidden" onchange="importPatterns(event)">
+            <span class="mono" id="patternCount">47 LLM &middot; 38 Parafrase &middot; 50 Whitelist</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sheet">
+        <div class="sheet-bar">
+          <span class="sheet-title">Laporan Forensik</span>
+          <span class="mono" style="font-size:11.5px;color:var(--ink-3)" id="confTier">Menunggu teks</span>
+        </div>
+        <div class="sheet-body">
+          <div class="gauge-wrap">
+            <svg class="gauge-svg" viewBox="0 0 120 76">
+              <path class="gauge-track" d="M 14 66 A 46 46 0 0 1 106 66" />
+              <path class="gauge-fill" id="gaugeArc" d="M 14 66 A 46 46 0 0 1 106 66" stroke-dasharray="144.5" stroke-dashoffset="144.5" />
+              <text x="60" y="62" text-anchor="middle" class="gauge-num" id="scoreNum">—</text>
+            </svg>
+            <div>
+              <h3 class="verdict-title" id="scoreBadge">Belum Dianalisis</h3>
+              <p class="verdict-sub" id="scoreSub">Tempel naskah minimal 50 kata lalu tekan Analisis Naskah.</p>
+            </div>
+          </div>
+
+          <div class="status-row" id="forensicFlags"></div>
+
+          <div class="signal-row">
+            <div class="signal-head"><span>Kepadatan Frasa Klise LLM</span><span id="mPhrase">0%</span></div>
+            <div class="meter accent"><div id="bPhrase" style="width:0%"></div></div>
+          </div>
+          <div class="signal-row">
+            <div class="signal-head"><span>Sinyal Parafrase AI &amp; Tortured Phrases</span><span id="mTort">0%</span></div>
+            <div class="meter amber"><div id="bTort" style="width:0%"></div></div>
+          </div>
+          <div class="signal-row">
+            <div class="signal-head"><span>Keseragaman Kalimat (Low Burstiness)</span><span id="mBurst">0%</span></div>
+            <div class="meter"><div id="bBurst" style="width:0%"></div></div>
+          </div>
+          <div class="signal-row">
+            <div class="signal-head"><span>Keragaman Kosakata (MATTR)</span><span id="mLex">0%</span></div>
+            <div class="meter"><div id="bLex" style="width:0%"></div></div>
+          </div>
+
+          <div class="proofread" id="highlightOut">Sorotan red-pen forensik akan tampil di sini setelah analisis.</div>
+          <div class="legend">
+            <span><i class="swatch" style="background:var(--accent)"></i>Klise LLM</span>
+            <span><i class="swatch" style="background:var(--amber)"></i>Tortured / Parafrase AI</span>
+            <span><i class="swatch" style="background:var(--green)"></i>Whitelist Akademik Sah</span>
+          </div>
+          <div class="footnote">
+            Teks &lt;50 kata otomatis <strong>ABSTAIN</strong>; skor &lt;20% ditandai <strong>LOW_SIGNAL</strong>; 50 frasa akademik SINTA/AFL dilindungi di ruang logit (&Delta; maks 0,90). Gunakan sebagai alat bantu skrining, bukan vonis tunggal.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: LOCAL PLAGIARISM CHECKER -->
+  <section id="tab-plag" class="hidden">
+    <div class="page-head">
+      <div>
+        <h1>Cek Kemiripan Lokal (Turnitin-Lite)</h1>
+        <p>Mesin dua lapis: Robust Winnowing (salin-tempel persis) + Sentence Smooth TF-IDF &amp; Dice Gate (parafrase ringan).</p>
+      </div>
+      <div class="controls">
+        <label class="chk"><input type="checkbox" id="exBib" checked> Kecualikan Daftar Pustaka</label>
+        <label class="chk"><input type="checkbox" id="exQuote" checked> Kecualikan Kutipan</label>
+        <button class="btn" onclick="loadPlagSample()">Muat Contoh Uji</button>
+        <button class="btn-primary" onclick="runPlagCheck()">Cek Kemiripan</button>
+      </div>
+    </div>
+
+    <div class="workspace-2" style="margin-bottom:20px">
+      <div class="sheet">
+        <div class="sheet-bar"><span class="sheet-title">Naskah KTI / KIR Kamu</span></div>
+        <textarea id="plagKti" class="manuscript" style="min-height:220px" placeholder="Tempel naskah KTI/KIR yang ingin diperiksa..."></textarea>
+      </div>
+      <div class="sheet">
+        <div class="sheet-bar"><span class="sheet-title">Teks Sumber / Referensi Pembanding</span></div>
+        <textarea id="plagRef" class="manuscript" style="min-height:220px" placeholder="Tempel teks jurnal, buku, atau artikel pembanding..."></textarea>
+      </div>
+    </div>
+
+    <div class="workspace">
+      <div class="sheet">
+        <div class="sheet-bar">
+          <span class="sheet-title">Sorotan Kemiripan pada Naskah</span>
+          <div class="legend" style="margin:0;padding:0;border:none">
+            <span><i class="swatch" style="background:var(--accent)"></i>Salin-Tempel Persis</span>
+            <span><i class="swatch" style="background:var(--amber)"></i>Parafrase Ringan</span>
+          </div>
+        </div>
+        <div class="sheet-body">
+          <div class="proofread" id="plagHighlight" style="margin-top:0;max-height:300px">Belum ada perbandingan dijalankan.</div>
+        </div>
+      </div>
+
+      <div class="sheet">
+        <div class="sheet-bar"><span class="sheet-title">Ringkasan Containment (1-Sumber)</span></div>
+        <div class="sheet-body">
+          <div class="gauge-wrap">
+            <svg class="gauge-svg" viewBox="0 0 120 76">
+              <path class="gauge-track" d="M 14 66 A 46 46 0 0 1 106 66" />
+              <path class="gauge-fill" id="plagArc" d="M 14 66 A 46 46 0 0 1 106 66" stroke-dasharray="144.5" stroke-dashoffset="144.5" />
+              <text x="60" y="62" text-anchor="middle" class="gauge-num" id="plagTotal">0%</text>
+            </svg>
+            <div>
+              <h3 class="verdict-title" id="plagBadge">Siap Uji</h3>
+              <p class="verdict-sub">Cakupan karakter unik terhadap panjang naskah KTI (bukan Jaccard).</p>
+            </div>
+          </div>
+          <div class="list-clean">
+            <div class="list-row"><span>Salin-Tempel Verbatim (Winnowing k=15, w=10)</span><strong class="mono" id="plagVerb" style="color:var(--accent)">0%</strong></div>
+            <div class="list-row"><span>Indikasi Parafrase Ringan (Cos &ge;0,38 &amp; Dice &ge;0,32)</span><strong class="mono" id="plagParaCount" style="color:var(--amber)">0 kalimat</strong></div>
+          </div>
+          <div class="footnote">
+            Standar ketat 1-sumber jurnal: &lt;3% aman, 3–10% perlu tinjauan, &gt;10% indikasi tinggi. Berjalan 100% lokal menjaga kerahasiaan naskah.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: PARAPHRASE & CLEANER -->
+  <section id="tab-paraphrase" class="hidden">
+    <div class="page-head">
+      <div>
+        <h1>Pembersih Klise LLM &amp; Tortured Phrases</h1>
+        <p>Deteksi frasa kaku buatan AI dan ganti dengan padanan akademik yang alami tanpa mengubah data.</p>
+      </div>
+      <div class="controls">
+        <button class="btn-primary" onclick="runParaphrase()">Scan Frasa</button>
+        <button class="btn" onclick="applyAutoReplace()">Terapkan Penggantian</button>
+        <button class="btn" onclick="copyEl('paraOut')">Salin Teks</button>
+      </div>
+    </div>
+
+    <div class="workspace">
+      <div class="sheet">
+        <div class="sheet-bar"><span class="sheet-title">Editor Perbaikan</span></div>
+        <textarea id="paraOut" class="manuscript" placeholder="Mengambil teks dari Tab 1 atau tempel langsung di sini..."></textarea>
+      </div>
+      <div class="sheet">
+        <div class="sheet-bar"><span class="sheet-title">Temuan &amp; Prompt Parafrase Aman</span></div>
+        <div class="sheet-body">
+          <div id="paraFindings" class="list-clean" style="margin-bottom:16px">
+            <div class="list-row" style="color:var(--ink-3)">Tekan "Scan Frasa" untuk memindai teks.</div>
+          </div>
+          <div style="font-size:12.5px;font-weight:600;margin-bottom:8px">Prompt Parafrase Ilmiah (Copy ke Gemini / Claude)</div>
+          <div class="code-block" id="paraPrompt">Belum ada teks dipindai.</div>
+          <div style="margin-top:10px"><button class="btn" onclick="copyEl('paraPrompt')">Salin Prompt</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: KTI / KIR STUDIO -->
+  <section id="tab-kti" class="hidden">
+    <div class="page-head">
+      <div>
+        <h1>KTI / KIR Studio (Struktur IMRAD)</h1>
+        <p>Periksa kelengkapan unsur karya ilmiah standar dan susun kerangka riset tanpa halusinasi sumber.</p>
+      </div>
+      <div class="controls">
+        <button class="btn-primary" onclick="checkKTI()">Cek Struktur Naskah</button>
+      </div>
+    </div>
+
+    <div class="workspace-2">
+      <div class="sheet">
+        <div class="sheet-bar"><span class="sheet-title">Daftar Periksa Unsur IMRAD (dari Tab 1)</span></div>
+        <div class="sheet-body">
+          <div id="ktiChecklist" class="list-clean">
+            <div class="list-row" style="color:var(--ink-3)">Tekan "Cek Struktur Naskah" untuk memeriksa kelengkapan bab KTI/KIR.</div>
+          </div>
+        </div>
+      </div>
+      <div class="sheet">
+        <div class="sheet-bar"><span class="sheet-title">Generator Prompt Kerangka KTI (Zero Halusinasi)</span></div>
+        <div class="sheet-body">
+          <div class="controls" style="margin-bottom:12px">
+            <input type="text" id="ktiTopic" placeholder="Tulis topik atau judul KIR kamu..." style="flex:1">
+            <button class="btn-primary" onclick="buildKTIPrompt()">Buat Prompt</button>
+          </div>
+          <div class="code-block" id="ktiPromptOut">Masukkan topik KIR untuk membuat kerangka penelitian faktual dengan penanda [CEK SUMBER].</div>
+          <div style="margin-top:10px"><button class="btn" onclick="copyEl('ktiPromptOut')">Salin Prompt KTI</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+// ================= DATABASES (VERIFIED FROM GEMINI DEEP RESEARCH #1-#3) =================
+const WHITELIST_ID = [
+  "teknik pengumpulan data yang digunakan","yang digunakan dalam penelitian ini","sejalan dengan penelitian sebelumnya",
+  "hasil penelitian menunjukkan bahwa","penelitian ini menggunakan metode","hasil analisis menunjukkan bahwa",
+  "penelitian ini menunjukkan bahwa","penelitian ini bertujuan untuk","tujuan penelitian ini adalah",
+  "berdasarkan hasil penelitian","berdasarkan uraian di atas","metode yang digunakan adalah",
+  "berdasarkan hasil analisis","hal ini menunjukkan bahwa","dapat disimpulkan bahwa",
+  "hal ini disebabkan oleh","hasil penelitian ini","dalam penelitian ini","yang dilakukan oleh",
+  "dapat dilihat pada","dapat dilihat bahwa","oleh karena itu","dengan demikian","dalam hal ini","di sisi lain"
+];
+const WHITELIST_EN = [
+  "these findings are consistent with","a limitation of this study","it has been reported that",
+  "the results indicate that","the relationship between","it should be noted that",
+  "the aim of this study","in the present study","due to the fact that","the extent to which",
+  "this study aims to","as shown in figure","as shown in table","it was found that",
+  "on the other hand","on the basis of","with respect to","as can be seen",
+  "as a result of","in the case of","in relation to","in contrast to","may be due to","in order to","in terms of"
+];
+
+let LLM_PATTERNS = {
+  id: [
+    {phrase:"di era digital yang terus berkembang", weight:5, suggest:"Saat ini,"},
+    {phrase:"di era globalisasi saat ini", weight:4, suggest:"Di tengah perkembangan saat ini,"},
+    {phrase:"dalam lanskap yang terus berkembang", weight:5, suggest:"Seiring perubahan bidang ini,"},
+    {phrase:"tentu, berikut adalah", weight:5, suggest:""},
+    {phrase:"berikut adalah rincian", weight:4, suggest:"Rinciannya meliputi"},
+    {phrase:"dalam konteks ini, penting untuk memahami", weight:4, suggest:"Perlu dipahami bahwa"},
+    {phrase:"sebagai kontribusi terhadap khazanah penelitian", weight:4, suggest:"Penelitian ini melengkapi kajian"},
+    {phrase:"selain itu, penting untuk dicatat bahwa", weight:5, suggest:"Selain itu,"},
+    {phrase:"lebih lanjut, hal ini menunjukkan bahwa", weight:4, suggest:"Temuan ini menunjukkan bahwa"},
+    {phrase:"di sisi lain, tidak dapat diabaikan bahwa", weight:4, suggest:"Namun,"},
+    {phrase:"namun demikian, perlu diingat bahwa", weight:4, suggest:"Meski begitu,"},
+    {phrase:"sementara itu, dari perspektif lain", weight:3, suggest:"Dari sudut pandang lain,"},
+    {phrase:"sejalan dengan hal tersebut", weight:3, suggest:"Terkait hal itu,"},
+    {phrase:"maka tetapi", weight:5, suggest:"tetapi"},
+    {phrase:"memainkan peran penting dalam", weight:4, suggest:"berperan besar pada"},
+    {phrase:"memainkan peran krusial dalam", weight:5, suggest:"berperan penting dalam"},
+    {phrase:"tidak dapat dipungkiri bahwa", weight:4, suggest:"Faktanya,"},
+    {phrase:"menyoroti pentingnya", weight:4, suggest:"menunjukkan pentingnya"},
+    {phrase:"menggarisbawahi pentingnya", weight:5, suggest:"menegaskan pentingnya"},
+    {phrase:"pendekatan yang komprehensif dan holistik", weight:5, suggest:"pendekatan menyeluruh"},
+    {phrase:"dampak multifaset", weight:5, suggest:"beragam dampak"},
+    {phrase:"menggali lebih dalam mengenai", weight:4, suggest:"membahas lebih lanjut"},
+    {phrase:"secara keseluruhan, dapat disimpulkan bahwa", weight:4, suggest:"Kesimpulannya,"},
+    {phrase:"oleh karena itu, diperlukan kolaborasi dari berbagai pihak", weight:5, suggest:"Pihak terkait perlu bekerja sama"},
+    {phrase:"meskipun menghadapi berbagai tantangan, prospek ke depan", weight:5, suggest:"Ke depannya,"},
+    {phrase:"secara bijak, beretika, dan bertanggung jawab", weight:5, suggest:"secara tepat dan terukur"}
+  ],
+  en: [
+    {phrase:"in today's rapidly evolving landscape", weight:5, suggest:"Today,"},
+    {phrase:"in the realm of", weight:5, suggest:"in"},
+    {phrase:"certainly! here is", weight:5, suggest:""},
+    {phrase:"here's a breakdown", weight:5, suggest:"The breakdown includes"},
+    {phrase:"based on the provided text", weight:4, suggest:"According to the source,"},
+    {phrase:"let's delve into", weight:5, suggest:"This section examines"},
+    {phrase:"furthermore, it is worth noting that", weight:4, suggest:"Additionally,"},
+    {phrase:"delves into", weight:5, suggest:"examines"},
+    {phrase:"underscores the importance of", weight:5, suggest:"shows why it matters"},
+    {phrase:"plays a pivotal role", weight:5, suggest:"plays a key role"},
+    {phrase:"intricate tapestry", weight:5, suggest:"complex mix"},
+    {phrase:"meticulous", weight:4, suggest:"careful"},
+    {phrase:"commendable", weight:4, suggest:"strong"},
+    {phrase:"showcasing", weight:4, suggest:"showing"},
+    {phrase:"stands as a testament to", weight:5, suggest:"proves"},
+    {phrase:"multifaceted", weight:4, suggest:"complex"},
+    {phrase:"leveraging", weight:4, suggest:"using"},
+    {phrase:"in conclusion, it is crucial to", weight:5, suggest:"In summary, we need to"},
+    {phrase:"despite these challenges, the future prospects", weight:5, suggest:"Future work should focus on"},
+    {phrase:"paving the way for future advancements", weight:4, suggest:"supporting future work"},
+    {phrase:"fostering innovation, collaboration, and growth", weight:5, suggest:"supporting practical progress"}
+  ]
+};
+
+let TORTURED_PATTERNS = {
+  id: [
+    {phrase:"metode untuk komputer untuk belajar", risk:"high", suggest:"metode agar komputer dapat belajar"},
+    {phrase:"jaket parasit", risk:"high", suggest:"jaket tahan air / parasut"},
+    {phrase:"alat pelacakan sistem otomatis", risk:"medium", suggest:"sistem pelacakan pelamar otomatis (ATS)"},
+    {phrase:"lebih bersifat linguistis daripada kognitif", risk:"medium", suggest:"lebih menekankan aspek kebahasaan dibanding kognitif"},
+    {phrase:"menginvestigasi bahasa pada tingkat frasa", risk:"medium", suggest:"mengkaji bahasa pada tataran frasa"},
+    {phrase:"bingkai frasa", risk:"medium", suggest:"pola frasa"},
+    {phrase:"mengambil tempat", risk:"medium", suggest:"berlangsung / terjadi"},
+    {phrase:"yang mana", risk:"medium", suggest:"yang"},
+    {phrase:"katalis transformasi", risk:"medium", suggest:"pendorong perubahan"},
+    {phrase:"mengubah lanskap pendidikan", risk:"medium", suggest:"mengubah sistem pendidikan"}
+  ],
+  en: [
+    {phrase:"counterfeit consciousness", risk:"high", suggest:"artificial intelligence"},
+    {phrase:"profound neural organization", risk:"high", suggest:"deep neural network"},
+    {phrase:"counterfeit neural organization", risk:"high", suggest:"artificial neural network"},
+    {phrase:"colossal information", risk:"high", suggest:"big data"},
+    {phrase:"haze figuring", risk:"high", suggest:"cloud computing"},
+    {phrase:"irregular timberland", risk:"high", suggest:"random forest"},
+    {phrase:"innocent bayes", risk:"high", suggest:"naive bayes"},
+    {phrase:"bolster vector machine", risk:"high", suggest:"support vector machine"},
+    {phrase:"flag to clamor", risk:"high", suggest:"signal to noise"},
+    {phrase:"mean square blunder", risk:"high", suggest:"mean square error"},
+    {phrase:"mean outright mistake", risk:"high", suggest:"mean absolute error"},
+    {phrase:"bosom peril", risk:"high", suggest:"breast cancer"},
+    {phrase:"kidney disappointment", risk:"high", suggest:"kidney failure"},
+    {phrase:"nucleic corrosive", risk:"high", suggest:"nucleic acid"},
+    {phrase:"polymerase chain response", risk:"high", suggest:"polymerase chain reaction"},
+    {phrase:"cruel temperature", risk:"high", suggest:"mean temperature"},
+    {phrase:"subterranean insect state", risk:"high", suggest:"ant colony"},
+    {phrase:"focal preparing unit", risk:"high", suggest:"central processing unit"},
+    {phrase:"non-administrative associations", risk:"high", suggest:"non-governmental organizations"},
+    {phrase:"world exchange association", risk:"high", suggest:"world trade organization"}
+  ]
+};
+
+// ================= UI HELPERS =================
+function toggleTheme() {
+  const root = document.documentElement;
+  const dark = root.getAttribute('data-theme') === 'dark';
+  root.setAttribute('data-theme', dark ? 'light' : 'dark');
+  document.getElementById('themeBtn').querySelector('span').textContent = dark ? 'Mode Gelap' : 'Mode Kertas';
+}
+function setGauge(arcId, pct, colorVar) {
+  const arc = document.getElementById(arcId);
+  const clamped = Math.max(0, Math.min(100, pct));
+  arc.style.strokeDashoffset = (144.5 * (1 - clamped / 100)).toFixed(1);
+  arc.style.stroke = `var(${colorVar})`;
+}
+function switchTab(id, btn) {
+  ['detect','plag','paraphrase','kti'].forEach(t => document.getElementById('tab-'+t).classList.add('hidden'));
+  document.getElementById('tab-'+id).classList.remove('hidden');
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function escapeHtml(s) { return s.replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+function escapeRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+function copyEl(id) {
+  const el = document.getElementById(id);
+  navigator.clipboard.writeText(el.value !== undefined ? el.value : el.textContent);
+}
+
+// Stage 0 & Stage 1
+const HOMOGLYPH_MAP = {'\u0430':'a','\u0435':'e','\u043E':'o','\u0440':'p','\u0441':'c','\u0443':'y','\u0445':'x','\u0410':'A','\u0415':'E','\u041E':'O','\u0420':'P','\u0421':'C','\u0425':'X'};
+function sanitizeStage0(raw) {
+  const zwMatches = raw.match(/[\u200B-\u200D\uFEFF\u00AD]/g) || [];
+  let homoCount = 0;
+  let cleaned = raw.replace(/[\u200B-\u200D\uFEFF\u00AD]/g, '').normalize('NFKC');
+  cleaned = cleaned.replace(/[\u0430\u0435\u043E\u0440\u0441\u0443\u0445\u0410\u0415\u041E\u0420\u0421\u0425]/g, ch => { homoCount++; return HOMOGLYPH_MAP[ch] || ch; });
+  return { text: cleaned, zwCount: zwMatches.length, homoCount };
+}
+function excludeStructural(text, opts = {exBib: true, exQuote: true}) {
+  let out = text, bibExcluded = false, quoteExcluded = 0;
+  if (opts.exBib) {
+    const bibRe = /\n\s*(?:[ivx\d]+\.?\s+)?(daftar\s+pustaka|referensi|daftar\s+rujukan|references|bibliography|works\s+cited)\s*\n[\s\S]*$/i;
+    if (bibRe.test(out)) {
+      const m = out.match(bibRe);
+      if (m.index > out.length * 0.55) { out = out.slice(0, m.index); bibExcluded = true; }
+    }
+  }
+  if (opts.exQuote) out = out.replace(/["“][^"”]{30,}["”]/g, () => { quoteExcluded++; return ' '; });
+  return { text: out, bibExcluded, quoteExcluded };
+}
+
+// ================= TAB 1: AI DETECTOR v2.1 =================
+function getLangData() {
+  const lang = document.getElementById('langSelect').value;
+  return {
+    llm: lang === 'id' ? LLM_PATTERNS.id : lang === 'en' ? LLM_PATTERNS.en : [...LLM_PATTERNS.id, ...LLM_PATTERNS.en],
+    tort: lang === 'id' ? TORTURED_PATTERNS.id : lang === 'en' ? TORTURED_PATTERNS.en : [...TORTURED_PATTERNS.id, ...TORTURED_PATTERNS.en],
+    wl: lang === 'id' ? WHITELIST_ID : lang === 'en' ? WHITELIST_EN : [...WHITELIST_ID, ...WHITELIST_EN]
+  };
+}
+function computeMATTR(words, win = 50) {
+  if (words.length <= win) return new Set(words).size / Math.max(1, words.length);
+  let sum = 0, count = 0; const freq = new Map();
+  for (let i = 0; i < words.length; i++) {
+    freq.set(words[i], (freq.get(words[i]) || 0) + 1);
+    if (i >= win) {
+      const old = words[i - win], nv = freq.get(old) - 1;
+      if (nv === 0) freq.delete(old); else freq.set(old, nv);
+    }
+    if (i >= win - 1) { sum += freq.size / win; count++; }
+  }
+  return sum / Math.max(1, count);
+}
+
+function runDetect() {
+  const raw = document.getElementById('inputText').value.trim();
+  if (!raw) return;
+  const s0 = sanitizeStage0(raw);
+  const s1 = excludeStructural(s0.text, {exBib: true, exQuote: true});
+  const prose = s1.text.trim();
+  const words = prose.toLowerCase().match(/[a-z0-9\u00C0-\u024F']+/g) || [];
+  const sentences = prose.split(/(?<=[.!?])\s+/).map(s => s.trim()).filter(Boolean);
+  const paras = prose.split(/\n+/).map(p => p.trim()).filter(Boolean);
+  const N = words.length;
+
+  document.getElementById('basicStats').textContent = `${N} kata \u00B7 ${sentences.length} kalimat \u00B7 ${paras.length} paragraf`;
+
+  const flags = [];
+  if (s0.zwCount > 0) flags.push(`<span class="chip high"><i class="dot"></i>Zero-Width (${s0.zwCount})</span>`);
+  if (s0.homoCount > 0) flags.push(`<span class="chip high"><i class="dot"></i>Homoglyph (${s0.homoCount})</span>`);
+  if (s1.bibExcluded) flags.push(`<span class="chip info"><i class="dot"></i>Daftar Pustaka Dikecualikan</span>`);
+  if (s1.quoteExcluded > 0) flags.push(`<span class="chip info"><i class="dot"></i>${s1.quoteExcluded} Kutipan Dikecualikan</span>`);
+
+  if (N < 50 || prose.length < 250) {
+    setGauge('gaugeArc', 0, '--ink-3');
+    document.getElementById('scoreNum').textContent = 'N/A';
+    document.getElementById('scoreBadge').textContent = 'Abstain (<50 Kata)';
+    document.getElementById('scoreSub').textContent = 'Teks terlalu pendek untuk dinilai secara adil tanpa risiko salah tuduh.';
+    document.getElementById('confTier').textContent = 'INSUFFICIENT_TEXT';
+    flags.push('<span class="chip mid"><i class="dot"></i>Minimal 50 kata prosa bersih</span>');
+    document.getElementById('forensicFlags').innerHTML = flags.join('');
+    document.getElementById('highlightOut').textContent = 'Tambahkan teks hingga minimal 50 kata (disarankan >= 100 kata).';
+    return;
+  }
+
+  const { llm, tort, wl } = getLangData();
+  const lower = prose.toLowerCase();
+
+  let llmWeight = 0; const llmHits = [];
+  llm.forEach(p => {
+    const m = lower.match(new RegExp('\\b' + escapeRe(p.phrase) + '\\b', 'gi'));
+    if (m) { llmWeight += p.weight * m.length; llmHits.push({...p, count: m.length}); }
+  });
+  const phraseScore = Math.min(100, Math.round((llmWeight / Math.max(1, N / 28)) * 20));
+
+  let tortScoreRaw = 0, highTort = 0; const tortHits = [];
+  tort.forEach(p => {
+    const m = lower.match(new RegExp('\\b' + escapeRe(p.phrase) + '\\b', 'gi'));
+    if (m) {
+      if (p.risk === 'high') highTort += m.length;
+      tortScoreRaw += (p.risk === 'high' ? 38 : 14) * m.length;
+      tortHits.push({...p, count: m.length});
+    }
+  });
+  const tortScore = Math.min(100, Math.round(tortScoreRaw));
+  if (highTort > 0) flags.push(`<span class="chip high"><i class="dot"></i>Tortured Phrase (${highTort})</span>`);
+
+  const lens = sentences.map(s => (s.match(/\S+/g) || []).length);
+  let burstAI = 30;
+  if (lens.length >= 3) {
+    const mean = lens.reduce((a,b)=>a+b, 0) / lens.length;
+    const sd = Math.sqrt(lens.reduce((a,b)=>a + Math.pow(b - mean, 2), 0) / lens.length);
+    const cv = sd / Math.max(1, mean);
+    const openers = sentences.map(s => (s.toLowerCase().match(/^[a-z0-9']+/) || [''])[0]);
+    const opRatio = new Set(openers).size / Math.max(1, openers.length);
+    burstAI = Math.round(Math.max(0, Math.min(100, (0.55 - cv) / 0.38 * 100)) * 0.72 + Math.max(0, Math.min(100, (1 - opRatio) * 140)) * 0.28);
+  }
+
+  const mattr = computeMATTR(words, 50);
+  const lexAI = Math.round(Math.max(0, Math.min(100, (0.80 - mattr) / 0.30 * 100)));
+
+  const wlHits = []; let wlTokens = 0, wlScan = lower;
+  wl.forEach(phrase => {
+    const re = new RegExp('\\b' + escapeRe(phrase) + '\\b', 'gi');
+    if (re.test(wlScan)) { wlHits.push(phrase); wlTokens += phrase.split(/\s+/).length; wlScan = wlScan.replace(re, ' '); }
+  });
+  const wlDensity = wlTokens / Math.max(1, N);
+  const deltaLogit = Math.min(wlDensity > 0.25 ? 0.36 : 0.90, 0.18 * wlHits.length);
+  if (wlHits.length > 0) flags.push(`<span class="chip low"><i class="dot"></i>Whitelist Sah: ${wlHits.length} frasa (&Delta;-${deltaLogit.toFixed(2)})</span>`);
+  if (wlDensity > 0.25) flags.push(`<span class="chip mid"><i class="dot"></i>Densitas Whitelist Tinggi</span>`);
+
+  let pRaw = Math.max(0.02, Math.min(0.98, (phraseScore * 0.42 + tortScore * 0.28 + burstAI * 0.18 + lexAI * 0.12) / 100));
+  let z = Math.log(pRaw / (1 - pRaw)) - deltaLogit;
+  if (N < 100) z = Math.sqrt(N / 100) * z;
+  const finalPct = Math.round((1 / (1 + Math.exp(-z))) * 100);
+
+  document.getElementById('confTier').textContent = N < 100 ? 'LOW CONFIDENCE' : N < 300 ? 'MODERATE' : 'HIGH CONFIDENCE';
+  document.getElementById('forensicFlags').innerHTML = flags.join('');
+
+  if (finalPct < 20 && highTort === 0) {
+    setGauge('gaugeArc', finalPct, '--green');
+    document.getElementById('scoreNum').textContent = '<20%';
+    document.getElementById('scoreBadge').textContent = 'Cenderung Tulisan Manusia';
+    document.getElementById('scoreSub').textContent = 'Sinyal pola AI berada di bawah ambang reliabilitas statistik (LOW_SIGNAL).';
+  } else {
+    const col = finalPct < 40 ? '--green' : finalPct < 68 ? '--amber' : '--accent';
+    setGauge('gaugeArc', finalPct, col);
+    document.getElementById('scoreNum').textContent = finalPct + '%';
+    document.getElementById('scoreBadge').textContent = finalPct < 40 ? 'Cenderung Manusia' : finalPct < 68 ? 'Campuran / Suntingan AI' : 'Indikasi Kuat Pola AI';
+    document.getElementById('scoreSub').textContent = finalPct < 40 ? 'Variasi kalimat dan diksi selaras dengan pola penulisan alami.' : finalPct < 68 ? 'Ditemukan campuran gaya alami dengan beberapa frasa formulaik.' : 'Akumulasi kuat klise LLM, tortured phrases, atau ritme kalimat seragam.';
+  }
+
+  [['Phrase', phraseScore], ['Tort', tortScore], ['Burst', burstAI], ['Lex', lexAI]].forEach(([k, v]) => {
+    document.getElementById('m'+k).textContent = v + '%';
+    document.getElementById('b'+k).style.width = v + '%';
+  });
+
+  let html = escapeHtml(prose);
+  tortHits.sort((a,b)=>b.phrase.length - a.phrase.length).forEach(h => {
+    html = html.replace(new RegExp('(' + escapeRe(escapeHtml(h.phrase)) + ')', 'gi'), '<mark class="para-hit" title="Tortured/Parafrase AI → ' + escapeHtml(h.suggest) + '">$1</mark>');
+  });
+  llmHits.sort((a,b)=>b.phrase.length - a.phrase.length).forEach(h => {
+    html = html.replace(new RegExp('(' + escapeRe(escapeHtml(h.phrase)) + ')', 'gi'), '<mark class="ai-hit" title="Klise LLM → ' + escapeHtml(h.suggest) + '">$1</mark>');
+  });
+  wlHits.forEach(w => {
+    html = html.replace(new RegExp('(' + escapeRe(escapeHtml(w)) + ')', 'gi'), '<mark class="wl-hit" title="Frasa Akademik Sah (Whitelist)">$1</mark>');
+  });
+  document.getElementById('highlightOut').innerHTML = html;
+}
+
+function loadSample(type) {
+  const s = {
+    ai_id: "Di era digital yang terus berkembang, kecerdasan buatan memainkan peran krusial dalam pendidikan modern. Selain itu, penting untuk dicatat bahwa teknologi ini menggarisbawahi pentingnya pendekatan yang komprehensif dan holistik bagi siswa. Tidak dapat dipungkiri bahwa dampak multifaset tersebut perlu dikelola dengan baik. Secara keseluruhan, dapat disimpulkan bahwa oleh karena itu, diperlukan kolaborasi dari berbagai pihak agar teknologi digunakan secara bijak, beretika, dan bertanggung jawab.",
+    human_id: "Penelitian ini bertujuan untuk mengetahui pengaruh media papan kartu terhadap pemahaman siswa kelas 8 pada materi statistika dasar. Dalam penelitian ini, metode yang digunakan adalah eksperimen sederhana terhadap 28 siswa di kelas 8B. Waktu uji coba pertama dilakukan, lima siswa sempat bingung membaca tabel frekuensi karena hurufnya terlalu kecil. Setelah ukuran huruf kami perbesar dan warna kolom dibedakan, nilai rata-rata latihan naik dari 64 menjadi 81. Berdasarkan hasil penelitian, hal ini menunjukkan bahwa kejelasan tampilan soal berpengaruh nyata pada kecepatan siswa menjawab. Oleh karena itu, guru sebaiknya memeriksa keterbacaan lembar kerja sebelum dibagikan.",
+    tortured_en: "In today's rapidly evolving landscape, counterfeit consciousness plays a pivotal role in modern healthcare. Researchers delve into profound neural organization models to detect bosom peril and kidney disappointment using colossal information stored via haze figuring. Moreover, irregular timberland and bolster vector machine algorithms stand as a testament to meticulous scientific progress, paving the way for future advancements."
+  };
+  document.getElementById('inputText').value = s[type];
+  runDetect();
+}
+
+function importPatterns(ev) {
+  const file = ev.target.files[0]; if (!file) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const d = JSON.parse(r.result);
+      if (Array.isArray(d.bahasa_indonesia)) LLM_PATTERNS.id = d.bahasa_indonesia.map(x => ({phrase:x.pola||x.phrase, weight:x.bobot||x.weight||3, suggest:x.suggest||''}));
+      if (Array.isArray(d.bahasa_inggris)) LLM_PATTERNS.en = d.bahasa_inggris.map(x => ({phrase:x.pola||x.phrase, weight:x.bobot||x.weight||3, suggest:x.suggest||''}));
+      if (Array.isArray(d.id_patterns)) LLM_PATTERNS.id = d.id_patterns.map(x => ({phrase:x.phrase||x.pattern, weight:x.weight||3, suggest:x.suggest||x.suggestion||''}));
+      if (Array.isArray(d.en_patterns)) LLM_PATTERNS.en = d.en_patterns.map(x => ({phrase:x.phrase||x.pattern, weight:x.weight||3, suggest:x.suggest||x.suggestion||''}));
+      document.getElementById('patternCount').textContent = `Diperbarui: ${LLM_PATTERNS.id.length} ID \u00B7 ${LLM_PATTERNS.en.length} EN`;
+      runDetect();
+    } catch (e) { alert('JSON tidak valid: ' + e.message); }
+  };
+  r.readAsText(file);
+}
+
+// ================= TAB 2: DUAL-LAYER LOCAL PLAGIARISM CHECKER =================
+const PLAG_CFG = { k: 15, w: 10, mergeGap: 15, minVerbatim: 25, thCos: 0.38, thDice: 0.32, minTokens: 5, B1: 257, M1: 1000000007, B2: 263, M2: 1000000009 };
+const STOPWORDS = new Set([
+  "yang","dan","di","ke","dari","pada","dalam","untuk","dengan","adalah","ini","itu","atau","sebagai","oleh","tidak","juga","akan","telah","sudah","dapat","bisa","secara","agar","karena","sehingga","bahwa","tersebut","lebih","sangat","hanya","namun","tetapi","jika","bila","saat","ketika","tentang","antara","melalui","serta","bagi","para","kami","kita","mereka","saya","anda",
+  "the","and","for","that","with","this","from","are","was","were","been","have","has","had","not","but","what","all","when","can","more","their","there","which","also","into","than","then","about","such","through","between","both","during","after","before","these","those","your","they","our"
+]);
+function lightStemIdEn(w) {
+  if (w.length <= 4) return w;
+  let s = w.replace(/^(meng|meny|men|mem|me|peng|peny|pen|pem|ber|ter|per|di|ke|se)/, '');
+  if (s.length >= 4) s = s.replace(/(kannya|kan|nya|lah|kah|an|i)$/, '');
+  if (s.length >= 5) s = s.replace(/(ingly|edly|ation|ment|ness|able|ible|ing|ied|ies|ed|es|ly|s)$/, '');
+  return s.length >= 3 ? s : w;
+}
+function computeRollingHashes(codes, k, base, mod) {
+  const n = codes.length; if (n < k) return [];
+  let powK = 1; for (let i = 1; i < k; i++) powK = (powK * base) % mod;
+  const out = new Array(n - k + 1);
+  let h = 0; for (let i = 0; i < k; i++) h = (h * base + codes[i]) % mod;
+  out[0] = h;
+  for (let i = 1; i <= n - k; i++) {
+    h = (h - (codes[i - 1] * powK) % mod + mod) % mod;
+    h = (h * base + codes[i + k - 1]) % mod;
+    out[i] = h;
+  }
+  return out;
+}
+function extractRobustWinnowing(raw, k, w) {
+  const codes = [], origIdx = [];
+  for (let i = 0; i < raw.length; i++) {
+    const ch = raw[i].toLowerCase();
+    if ((ch >= 'a' && ch <= 'z') || (ch >= '0' && ch <= '9')) { codes.push(ch.charCodeAt(0)); origIdx.push(i); }
+  }
+  if (codes.length < k) return [];
+  const h1 = computeRollingHashes(codes, k, PLAG_CFG.B1, PLAG_CFG.M1);
+  const h2 = computeRollingHashes(codes, k, PLAG_CFG.B2, PLAG_CFG.M2);
+  const num = h1.length;
+  if (num < w) {
+    let m = 0; for (let i = 1; i < num; i++) if (h1[i] <= h1[m]) m = i;
+    return [{ key: `${h1[m]}:${h2[m]}`, start: origIdx[m], end: origIdx[m + k - 1] + 1 }];
+  }
+  const dq = [], fps = []; let dqHead = 0, prevMinIdx = -1;
+  for (let i = 0; i < num; i++) {
+    const winStart = i - w + 1;
+    while (dqHead < dq.length && dq[dqHead] < winStart) dqHead++;
+    while (dqHead < dq.length && h1[dq[dq.length - 1]] >= h1[i]) dq.pop();
+    dq.push(i);
+    if (i >= w - 1) {
+      const rMin = dq[dqHead];
+      if (prevMinIdx >= winStart && h1[prevMinIdx] === h1[rMin]) continue;
+      prevMinIdx = rMin;
+      fps.push({ key: `${h1[rMin]}:${h2[rMin]}`, start: origIdx[rMin], end: origIdx[rMin + k - 1] + 1 });
+    }
+  }
+  return fps;
+}
+function splitSentOffsets(txt) {
+  const res = [], re = /[^.!?\n]+[.!?\n]*/g; let m;
+  while ((m = re.exec(txt)) !== null) {
+    const s = m[0].trim(); if (s.length > 0) res.push({ text: s, start: m.index, end: m.index + m[0].length });
+  }
+  return res;
+}
+function sentFeats(txt) {
+  const toks = (txt.toLowerCase().match(/[a-z0-9]+/g) || []).filter(t => t.length >= 3 && !STOPWORDS.has(t));
+  const stems = [], c4 = [];
+  toks.forEach(t => {
+    stems.push('w:' + lightStemIdEn(t));
+    for (let j = 0; j <= t.length - 4; j++) c4.push('c:' + t.slice(j, j + 4));
+  });
+  return { all: stems.concat(c4), wordSet: new Set(stems), count: toks.length };
+}
+function computeUnionLen(spans) {
+  if (!spans.length) return 0;
+  const s = spans.map(x => [x.start, x.end]).sort((a,b) => a[0] - b[0]);
+  let tot = 0, cs = s[0][0], ce = s[0][1];
+  for (let i = 1; i < s.length; i++) {
+    if (s[i][0] <= ce) ce = Math.max(ce, s[i][1]);
+    else { tot += ce - cs; cs = s[i][0]; ce = s[i][1]; }
+  }
+  return tot + (ce - cs);
+}
+
+function runPlagCheck() {
+  const rawKti = document.getElementById('plagKti').value, rawRef = document.getElementById('plagRef').value;
+  if (!rawKti.trim() || !rawRef.trim()) return;
+  const opts = { exBib: document.getElementById('exBib').checked, exQuote: document.getElementById('exQuote').checked };
+  const kti = excludeStructural(sanitizeStage0(rawKti).text, opts).text;
+  const ref = excludeStructural(sanitizeStage0(rawRef).text, opts).text;
+
+  const ktiFp = extractRobustWinnowing(kti, PLAG_CFG.k, PLAG_CFG.w);
+  const refSet = new Set(extractRobustWinnowing(ref, PLAG_CFG.k, PLAG_CFG.w).map(x => x.key));
+  const rawHits = ktiFp.filter(x => refSet.has(x.key)).sort((a,b) => a.start - b.start);
+  const merged = [];
+  rawHits.forEach(sp => {
+    if (merged.length && sp.start <= merged[merged.length - 1].end + PLAG_CFG.mergeGap) merged[merged.length - 1].end = Math.max(merged[merged.length - 1].end, sp.end);
+    else merged.push({ start: sp.start, end: sp.end, type: 'verbatim' });
+  });
+  const verbSpans = merged.filter(s => (s.end - s.start) >= PLAG_CFG.minVerbatim);
+
+  const kS = splitSentOffsets(kti), rS = splitSentOffsets(ref);
+  const kF = kS.map(s => sentFeats(s.text)), rF = rS.map(s => sentFeats(s.text));
+  const N = kF.length + rF.length, df = new Map();
+  kF.concat(rF).forEach(f => new Set(f.all).forEach(t => df.set(t, (df.get(t) || 0) + 1)));
+
+  function buildVec(list) {
+    const tf = new Map(); list.forEach(t => tf.set(t, (tf.get(t) || 0) + 1));
+    const vec = new Map(); let nSq = 0;
+    tf.forEach((c, t) => { const w = (1 + Math.log(c)) * (Math.log((1 + N) / (1 + (df.get(t) || 0))) + 1); vec.set(t, w); nSq += w * w; });
+    const norm = Math.sqrt(nSq);
+    if (norm > 0) vec.forEach((w, t) => vec.set(t, w / norm));
+    return vec;
+  }
+  const rVecs = [], inv = new Map();
+  rF.forEach((f, j) => {
+    const v = buildVec(f.all); rVecs.push(v);
+    if (f.count < PLAG_CFG.minTokens) return;
+    v.forEach((_, t) => { if (!inv.has(t)) inv.set(t, new Set()); inv.get(t).add(j); });
+  });
+
+  const paraSpans = [];
+  kS.forEach((sent, i) => {
+    if (kF[i].count < PLAG_CFG.minTokens) return;
+    const ov = verbSpans.reduce((acc, sp) => acc + Math.max(0, Math.min(sent.end, sp.end) - Math.max(sent.start, sp.start)), 0);
+    if (ov / Math.max(1, sent.end - sent.start) >= 0.60) return;
+    const qv = buildVec(kF[i].all), cands = new Set();
+    qv.forEach((_, t) => { if (inv.has(t)) inv.get(t).forEach(j => cands.add(j)); });
+    let best = null;
+    cands.forEach(j => {
+      let cos = 0; qv.forEach((wq, t) => { if (rVecs[j].has(t)) cos += wq * rVecs[j].get(t); });
+      if (cos >= PLAG_CFG.thCos) {
+        let inter = 0; kF[i].wordSet.forEach(w => { if (rF[j].wordSet.has(w)) inter++; });
+        const dice = (2 * inter) / Math.max(1, kF[i].wordSet.size + rF[j].wordSet.size);
+        if (dice >= PLAG_CFG.thDice && (!best || cos > best.cos)) best = { start: sent.start, end: sent.end, type: 'paraphrase', cos, dice };
+      }
+    });
+    if (best) paraSpans.push(best);
+  });
+
+  const verbPct = kti.length ? (computeUnionLen(verbSpans) / kti.length * 100) : 0;
+  const totalPct = kti.length ? (computeUnionLen(verbSpans.concat(paraSpans)) / kti.length * 100) : 0;
+
+  setGauge('plagArc', totalPct, totalPct < 3 ? '--green' : totalPct < 10 ? '--amber' : '--accent');
+  document.getElementById('plagTotal').textContent = totalPct.toFixed(1) + '%';
+  document.getElementById('plagVerb').textContent = verbPct.toFixed(1) + '%';
+  document.getElementById('plagParaCount').textContent = paraSpans.length + ' kalimat';
+  document.getElementById('plagBadge').textContent = totalPct < 3 ? 'Aman (<3% 1-Sumber)' : totalPct < 10 ? 'Perlu Tinjauan (3–10%)' : totalPct < 25 ? 'Indikasi Tinggi' : 'Kritis (>25%)';
+
+  const all = verbSpans.concat(paraSpans).sort((a,b) => a.start - b.start);
+  let outHtml = '', cur = 0;
+  all.forEach(sp => {
+    if (sp.start < cur) return;
+    outHtml += escapeHtml(kti.slice(cur, sp.start));
+    const cls = sp.type === 'verbatim' ? 'ai-hit' : 'para-hit';
+    const ttl = sp.type === 'verbatim' ? 'Salin-Tempel Persis (Winnowing)' : `Parafrase Ringan (Cos ${sp.cos.toFixed(2)}, Dice ${sp.dice.toFixed(2)})`;
+    outHtml += `<mark class="${cls}" title="${ttl}">${escapeHtml(kti.slice(sp.start, sp.end))}</mark>`;
+    cur = sp.end;
+  });
+  outHtml += escapeHtml(kti.slice(cur));
+  document.getElementById('plagHighlight').innerHTML = outHtml;
+}
+
+function loadPlagSample() {
+  document.getElementById('plagRef').value = "Pupuk kompos organik dari limbah daun kering mampu meningkatkan pertumbuhan tinggi tanaman kacang hijau secara nyata pada minggu kedua pengamatan. Selain itu, kelembapan tanah pada media campuran kompos bertahan lebih lama dibandingkan media tanah biasa tanpa campuran. Peneliti juga mencatat bahwa jumlah daun rata-rata bertambah hingga empat helai pada kelompok perlakuan.";
+  document.getElementById('plagKti').value = "Pupuk kompos organik dari limbah daun kering mampu meningkatkan pertumbuhan tinggi tanaman kacang hijau secara nyata pada minggu kedua pengamatan. Pertumbuhan tinggi tersebut sangat membantu percobaan siswa di sekolah. Kelembapan tanah pada media campuran kompos juga bertahan jauh lebih lama dibanding tanah biasa tanpa campuran kompos. Hasil pengukuran di kelas kami menunjukkan rata-rata tinggi tanaman mencapai 18 sentimeter.";
+  runPlagCheck();
+}
+
+// ================= TAB 3 & 4 =================
+function runParaphrase() {
+  const src = document.getElementById('paraOut').value.trim() || document.getElementById('inputText').value.trim();
+  if (!src) return;
+  document.getElementById('paraOut').value = src;
+  const { llm, tort } = getLangData();
+  const found = [...tort, ...llm].filter(p => src.toLowerCase().includes(p.phrase.toLowerCase()));
+  document.getElementById('paraFindings').innerHTML = found.length
+    ? found.map(f => `<div class="list-row"><span>"${escapeHtml(f.phrase)}"</span><strong style="color:var(--green)">&rarr; ${escapeHtml(f.suggest || '(hapus)')}</strong></div>`).join('')
+    : '<div class="list-row" style="color:var(--green)">Bersih — tidak ditemukan klise LLM maupun tortured phrases utama.</div>';
+  document.getElementById('paraPrompt').textContent =
+`Parafrasekan teks ilmiah berikut agar natural ditulis manusia (bebas klise AI & bebas tortured phrases):
+- Pertahankan 100% fakta, angka, dan istilah ilmiah baku.
+- Variasikan panjang kalimat (burstiness alami).
+- Hapus klise seperti "di era digital", "memainkan peran krusial", "delve into", "tapestry".
+
+TEKS:
+${src}`;
+}
+function applyAutoReplace() {
+  let txt = document.getElementById('paraOut').value || document.getElementById('inputText').value;
+  if (!txt.trim()) return;
+  const { llm, tort } = getLangData();
+  [...tort, ...llm].forEach(p => { txt = txt.replace(new RegExp(escapeRe(p.phrase), 'gi'), p.suggest); });
+  document.getElementById('paraOut').value = txt;
+}
+function checkKTI() {
+  const txt = document.getElementById('inputText').value.toLowerCase();
+  const items = [
+    ['Abstrak / Abstract', /abstrak|abstract/],
+    ['Pendahuluan / Latar Belakang', /pendahuluan|latar belakang|introduction/],
+    ['Rumusan Masalah / Tujuan', /rumusan masalah|tujuan penelitian|research question/],
+    ['Tinjauan Pustaka / Landasan Teori', /tinjauan pustaka|landasan teori|literature review/],
+    ['Metode Penelitian', /metode penelitian|metodologi|methodology/],
+    ['Hasil & Pembahasan', /hasil dan pembahasan|pembahasan|results and discussion/],
+    ['Kesimpulan & Saran', /kesimpulan|simpulan|conclusion/],
+    ['Daftar Pustaka / References', /daftar pustaka|references|bibliography/]
+  ];
+  document.getElementById('ktiChecklist').innerHTML = items.map(([l, re]) => `<div class="list-row"><span>${l}</span><strong style="color:${re.test(txt)?'var(--green)':'var(--accent)'}">${re.test(txt)?'ADA':'BELUM ADA'}</strong></div>`).join('');
+}
+function buildKTIPrompt() {
+  const topic = document.getElementById('ktiTopic').value.trim() || '[ISI TOPIK KIR KAMU]';
+  document.getElementById('ktiPromptOut').textContent =
+`Bantu susun kerangka riset KTI/KIR untuk topik: "${topic}".
+Aturan ketat:
+1. Struktur IMRAD lengkap: Judul spesifik, Latar Belakang (poin data yang wajib saya cari), 2 Rumusan Masalah, Metode Penelitian sederhana, rencana tabel hasil.
+2. DILARANG mengarang data survei atau daftar pustaka palsu. Tandai bagian yang wajib saya verifikasi sendiri dengan [CEK SUMBER].
+3. Bahasa ilmiah lugas, hindari klise LLM.`;
+}
+</script>
+</body>
+</html>
