@@ -1,4 +1,4 @@
-# ForsH VeriText v2.0 (ForsH Projek Gen 1)
+# ForsH VeriText v2.0
 
 Open-source **Anti-False-Positive AI Detector, Tortured-Phrase Forensics, Turnitin-Lite Local Plagiarism Checker, & KTI/KIR Studio** (Bahasa Indonesia & Inggris). Berjalan **100% lokal di browser & GitHub Pages** tanpa server/GPU.
 
@@ -14,8 +14,3 @@ Open-source **Anti-False-Positive AI Detector, Tortured-Phrase Forensics, Turnit
    - **Lapisan 2:** *Sentence-Level Smooth TF-IDF Cosine (`>=0.38`) + Dice Gate (`>=0.32`)* berfitur light stemmer ID/EN + character 4-gram untuk parafrase ringan (sorotan kuning).
 3. **Tab 3 — Paraphrase & Tortured-Phrase Cleaner (ID & EN)**
 4. **Tab 4 — KTI / KIR Studio (IMRAD Checker & Zero-Halusinasi Prompt Builder)**
-
-## Cara Deploy Gratis ke GitHub Pages
-1. Buat repository baru di GitHub (misal `ForsH-VeriText`).
-2. Upload `web_app/index.html` ke root repository.
-3. Aktifkan **Settings → Pages → Deploy from branch (`main` / `root`)**.
