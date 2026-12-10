@@ -1,4 +1,4 @@
-# ForsH VeriText v4.0 — Deep Forensic AI Detector & Studio Karya Ilmiah (ID & EN)
+# ForsH VeriText v4.1 — Deep Forensic AI Detector & Studio Karya Ilmiah (ID & EN)
 
 > **100% Gratis · 100% Lokal di Browser · Tanpa Server Berbayar · Open-Source MIT · Transparan (Glass-Box)**
 
@@ -8,7 +8,7 @@ Live Demo: **[https://forshideas.github.io/ForsH-VeriText/](https://forshideas.g
 
 ---
 
-## Apa yang Baru di v4.0 (Deep Forensic Studio)
+## Apa yang Baru di v4.1 (Deep Forensic Studio + Monotonic Fusion)
 
 1. **10 Sinyal Forensik Glass-Box (6 Utama + 4 Mendalam):**
    - 6 Sinyal Utama: Kepadatan Klise LLM (147 pola ID+EN), Tortured Phrases (100+) & 20 sidik jari editor (Paperpal/QuillBot/Grammarly), Kepadatan Leksikal & Nominalisasi, Pola Struktur & Kompresi AI, Keseragaman Kalimat (*Burstiness CV* + *Lag-1 Delta*), dan Keragaman Kosakata (*MATTR*).

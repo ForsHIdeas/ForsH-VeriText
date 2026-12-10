@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ForsH VeriText v4.0 — Deep Forensic AI Detector &amp; Studio Karya Ilmiah (ID &amp; EN)</title>
+<title>ForsH VeriText v4.1 — Deep Forensic AI Detector &amp; Studio Karya Ilmiah (ID &amp; EN)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -303,7 +303,7 @@
       <div class="mark">FH</div>
       <div>
         <span class="brand-name">ForsH VeriText</span>
-        <span class="brand-sub">v4.0 &middot; Deep Forensic</span>
+        <span class="brand-sub">v4.1 &middot; Deep Forensic</span>
       </div>
     </div>
 
@@ -2184,22 +2184,23 @@ function analyzeTextV3(raw) {
     if (RULE_OF_THREE_RE.test(sent)) { sScore += 18; reasons.push('Pola Rule-of-Three ("X, Y, dan Z") (+18) → Variasikan rincian.'); }
     if (PARALLELISM_RE.test(sent)) { sScore += 20; reasons.push('Paralelisme/adverbia khas AI (+20) → Sederhanakan kalimat.'); }
     if (MECH_OPENERS_RE.test(sent) && mechRate >= 0.28) { sScore += 12; reasons.push('Transisi mekanis berulang di awal kalimat (+12).'); }
-    if (uniformNoDataAI >= 20 && sw.length >= 14 && sw.length <= 32) {
+    const docStrongAI = (uniformNoDataAI >= 20 || (structAI >= 65 && cv <= 0.23 && !realMessyData && !eslGuardActive));
+    if (docStrongAI && sw.length >= 12 && sw.length <= 38) {
       const sld = computeLexicalDensity(sw);
-      if (sld.density >= 0.64 || sld.nomRate >= 0.14 || !HUMAN_GROUNDING_RE.test(sent)) {
+      if (sld.density >= 0.60 || sld.nomRate >= 0.12 || !HUMAN_GROUNDING_RE.test(sent)) {
         sScore += 24;
         reasons.push('Ritme kalimat datar & eksposisi akademik seragam khas AI (+24).');
       }
-      if (sld.density >= 0.70 && sld.nomRate >= 0.15) {
-        sScore += 12;
-        reasons.push('Kepadatan nominalisasi & istilah abstrak tinggi (+12).');
+      if (sld.density >= 0.68 && sld.nomRate >= 0.14) {
+        sScore += 14;
+        reasons.push('Kepadatan nominalisasi & istilah abstrak tinggi (+14).');
       }
     }
     if (HUMAN_GROUNDING_RE.test(sent) || /\([A-Z][^()]{1,40},?\s*\d{4}[a-z]?\)/.test(sent)) { sScore = Math.max(0, sScore - 18); reasons.push('Jangkar empiris/data nyata manusia terdeteksi (-18).'); }
     if (data.wl.some(w => new RegExp('\\b' + escapeRe(w) + '\\b', 'i').test(sl)) && sScore < 55) { sScore = Math.max(0, sScore - 14); reasons.push('Frasa Whitelist Akademik SINTA/BRIN sah (-14).'); }
     if (eslGuardActive) sScore = Math.max(0, sScore - 18);
 
-    const aiSentThresh = (structAI >= 65 && cv <= 0.21 && !eslGuardActive) ? 40 : 52;
+    const aiSentThresh = (structAI >= 65 && cv <= 0.23 && !eslGuardActive) ? 38 : 52;
     const tier = sScore >= aiSentThresh ? 'ai' : sScore >= 22 ? 'blend' : 'human';
     sentAudit.push({ score: Math.round(sScore), tier, reasons });
     if (sScore > topFlagScore && tier !== 'human') { topFlagScore = sScore; topFlagIdx = idx; }
@@ -2210,31 +2211,31 @@ function analyzeTextV3(raw) {
   const scoredS = Math.max(1, cAI + cBlend + cHuman);
   const pAI = Math.round(cAI / scoredS * 100), pBlend = Math.round(cBlend / scoredS * 100), pHuman = Math.max(0, 100 - pAI - pBlend);
 
-  // Calibrated 3-Class Score Fusion (v3.0.1 — Fixed Quadruple-Discount Bug & Multi-Paragraph AI KTI)
+  // Calibrated 3-Class Score Fusion (v4.1 — Monotonic Fusion: 1 cliche NEVER drops score below Subtle-AI score!)
   const commaPer100 = ((prose.match(/,/g) || []).length / Math.max(1, N)) * 100;
-  let rawScore = 0;
+  let subtleScore = burstAI * 0.42 + structAI * 0.38 + editorScore * 0.32 + densAI * 0.16 + lexAI * 0.06 + (pBlend * 0.24) + (commaPer100 >= 6.5 && cv <= 0.24 ? 10 : 0);
+  const strongStruct = (structAI >= 38 || editorScore >= 20 || (densAI >= 55 && cv <= 0.26));
+  if (cv >= 0.35 && !strongStruct) subtleScore *= 0.32;
+  else if (cv >= 0.27 && !strongStruct) subtleScore *= 0.52;
+  // Separate Human (CV>=0.25) vs Paperpal-Edited (CV<=0.21) when empirical data is present
+  if (emp.g100 >= 2.0 && editorScore < 45) {
+    if (cv <= 0.21 && lexDens.avgLen >= (detectedLang === 'id' ? 6.2 : 5.8)) {
+      subtleScore = Math.max(33, Math.min(50, subtleScore + 12));
+    } else if (!strongStruct && cv >= 0.26) {
+      subtleScore = Math.max(0, subtleScore - Math.min(20, emp.g100 * 2.4));
+    }
+  }
+  // Pure Subtle AI boost: ultra-flat CV <= 0.165 + high avgLen/density (even if Gemini invented fake round numbers/citations!)
+  if (cv <= 0.165 && emp.nonRound <= 1 && lexDens.avgLen >= (detectedLang === 'id' ? 6.5 : 6.2)) {
+    subtleScore = Math.max(subtleScore, 68 + Math.round((0.17 - cv) * 160));
+  } else if (cv <= 0.19 && emp.nonRound === 0 && structAI >= 45 && lexDens.avgLen >= (detectedLang === 'id' ? 6.4 : 6.0)) {
+    subtleScore = Math.max(subtleScore, 58 + Math.round((0.20 - cv) * 120));
+  }
+
+  let rawScore = subtleScore;
   if (phraseScore > 0 || tortScore > 0) {
-    rawScore = Math.min(98, phraseScore * 0.50 + tortScore * 0.42 + editorScore * 0.22 + burstAI * 0.22 + structAI * 0.20 + (pAI + pBlend * 0.45) * 0.30);
-  } else {
-    rawScore = burstAI * 0.42 + structAI * 0.38 + editorScore * 0.32 + densAI * 0.16 + lexAI * 0.06 + (pBlend * 0.24) + (commaPer100 >= 6.5 && cv <= 0.24 ? 10 : 0);
-    // Apply CV human rhythm discount ONLY when structural/density signals are NOT elevated
-    const strongStruct = (structAI >= 38 || editorScore >= 20 || (densAI >= 55 && cv <= 0.26));
-    if (cv >= 0.35 && !strongStruct) rawScore *= 0.32;
-    else if (cv >= 0.27 && !strongStruct) rawScore *= 0.52;
-    // Separate Human (CV>=0.25) vs Paperpal-Edited (CV<=0.21) when empirical data is present
-    if (emp.g100 >= 2.0 && editorScore < 45) {
-      if (cv <= 0.21 && lexDens.avgLen >= (detectedLang === 'id' ? 6.2 : 5.8)) {
-        rawScore = Math.max(33, Math.min(50, rawScore + 12));
-      } else if (!strongStruct && cv >= 0.26) {
-        rawScore = Math.max(0, rawScore - Math.min(20, emp.g100 * 2.4));
-      }
-    }
-    // Pure Subtle AI boost: ultra-flat CV <= 0.165 + high avgLen/density (even if Gemini invented fake round numbers/citations!)
-    if (cv <= 0.165 && emp.nonRound <= 1 && lexDens.avgLen >= (detectedLang === 'id' ? 6.5 : 6.2)) {
-      rawScore = Math.max(rawScore, 68 + Math.round((0.17 - cv) * 160));
-    } else if (cv <= 0.19 && emp.nonRound === 0 && structAI >= 45 && lexDens.avgLen >= (detectedLang === 'id' ? 6.4 : 6.0)) {
-      rawScore = Math.max(rawScore, 58 + Math.round((0.20 - cv) * 120));
-    }
+    const clicheScore = Math.min(98, phraseScore * 0.50 + tortScore * 0.42 + editorScore * 0.22 + burstAI * 0.22 + structAI * 0.20 + (pAI + pBlend * 0.45) * 0.30);
+    rawScore = Math.min(98, Math.max(clicheScore, subtleScore + Math.min(18, phraseScore * 0.45 + tortScore * 0.35)));
   }
 
   // Single Capped Anti-False-Positive Offset (prevents stacked quadruple-discounting to 0%!)
