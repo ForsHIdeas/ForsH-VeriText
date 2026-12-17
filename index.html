@@ -3,10 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ForsH VeriText v4.1 — Deep Forensic AI Detector &amp; Studio Karya Ilmiah (ID &amp; EN)</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>ForsH VeriText v4.2 — Deep Forensic AI Detector &amp; Studio Karya Ilmiah (ID &amp; EN)</title>
 <style>
   :root {
     --bg: #f6f5f0;
@@ -67,63 +64,6 @@
     display: flex; min-height: 100vh;
   }
 
-  /* Left Studio Sidebar */
-  .sidebar {
-    width: 252px; flex-shrink: 0; background: var(--sidebar);
-    border-right: 1px solid var(--border);
-    display: flex; flex-direction: column; justify-content: space-between;
-    padding: 20px 14px; position: sticky; top: 0; height: 100vh;
-  }
-  .brand { display: flex; align-items: center; gap: 11px; padding: 4px 10px 18px; border-bottom: 1px solid var(--border); margin-bottom: 14px; }
-  .mark {
-    width: 36px; height: 36px; border-radius: 10px;
-    background: linear-gradient(135deg, var(--ink) 0%, #2a2d3a 100%);
-    color: var(--surface);
-    display: grid; place-items: center; font-weight: 800; font-size: 13px; letter-spacing: 0.04em; position: relative;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.14);
-  }
-  [data-theme="dark"] .mark { background: linear-gradient(135deg, #f3f4f6 0%, #cbd5e1 100%); color: #0b0c10; }
-  .mark::after { content: ""; position: absolute; bottom: 5px; left: 8px; right: 8px; height: 2.5px; background: var(--accent); border-radius: 2px; }
-  .brand-name { font-weight: 800; font-size: 15.5px; letter-spacing: -0.02em; display: block; line-height: 1.1; }
-  .brand-sub { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 10.5px; color: var(--ink-3); }
-
-  .nav-group-label {
-    font-size: 10.5px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase;
-    color: var(--ink-3); padding: 0 10px; margin: 14px 0 6px;
-  }
-  .nav-list { display: flex; flex-direction: column; gap: 4px; }
-  .nav-btn {
-    display: flex; align-items: center; gap: 10px; width: 100%; height: 39px; padding: 0 12px;
-    border-radius: 10px; border: 1px solid transparent; background: transparent; color: var(--ink-2);
-    font-size: 13.3px; font-weight: 500; cursor: pointer; text-align: left;
-    transition: all 0.16s ease;
-  }
-  .nav-btn svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 1.8; fill: none; flex-shrink: 0; }
-  .nav-btn:hover { background: rgba(128,128,128,0.1); color: var(--ink); }
-  .nav-btn.active {
-    background: var(--surface); color: var(--ink); font-weight: 700;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.06); border-color: var(--border);
-  }
-  .nav-btn.active svg { color: var(--accent); }
-
-  .sidebar-badge {
-    margin: 14px 6px 0; padding: 10px 12px; border-radius: 10px;
-    background: var(--surface); border: 1px solid var(--border);
-    font-size: 11.5px; color: var(--ink-2); line-height: 1.45;
-  }
-  .sidebar-badge strong { color: var(--ink); display: block; margin-bottom: 2px; font-size: 12px; }
-
-  .sidebar-foot { padding-top: 14px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
-  .theme-btn {
-    width: 100%; height: 36px; padding: 0 12px; border-radius: 9px;
-    border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink-2);
-    display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; font-weight: 600; cursor: pointer;
-    transition: all 0.14s;
-  }
-  .theme-btn:hover { color: var(--ink); border-color: var(--ink-3); }
-  .theme-btn svg { width: 15px; height: 15px; stroke: currentColor; stroke-width: 1.8; fill: none; }
-  .foot-meta { font-size: 11px; color: var(--ink-3); padding: 0 4px; line-height: 1.4; }
-
   /* Main Studio Area */
   .main-wrap { flex: 1; min-width: 0; padding: 26px 34px 56px; max-width: 1380px; }
   .page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
@@ -141,18 +81,6 @@
 
   .workspace { display: grid; grid-template-columns: 1.18fr 1fr; gap: 20px; align-items: start; }
   .workspace-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
-
-  @media (max-width: 1020px) {
-    body { flex-direction: column; }
-    .sidebar { width: 100%; height: auto; position: static; padding: 12px 16px; border-right: none; border-bottom: 1px solid var(--border); }
-    .brand { padding: 0 0 10px; margin-bottom: 10px; }
-    .nav-group-label, .foot-meta, .sidebar-badge { display: none; }
-    .nav-list { flex-direction: row; flex-wrap: wrap; }
-    .nav-btn { width: auto; height: 35px; }
-    .sidebar-foot { border-top: none; padding-top: 8px; }
-    .main-wrap { padding: 18px 16px 48px; }
-    .workspace, .workspace-2 { grid-template-columns: 1fr; }
-  }
 
   /* Sheets & Controls */
   .sheet { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
@@ -291,141 +219,101 @@
     .workspace { display: block !important; }
     .sheet { border: none !important; box-shadow: none !important; }
     .proofread, .para-map { max-height: none !important; overflow: visible !important; }
-    .page-head h1::after { content: " — Laporan Forensik Glass-Box (ForsH VeriText v4.0)"; font-size: 14px; color: #555; font-family: "Plus Jakarta Sans", sans-serif; }
+    .page-head h1::after { content: " — Laporan Forensik Glass-Box (ForsH VeriText v4.2)"; font-size: 14px; color: #555; font-family: "Plus Jakarta Sans", sans-serif; }
   }
+:root{--bg:#f5f6fc;--ink:#191d35;--ink-2:#535d77;--ink-3:#646f88;--border:#e4e6f1;--border-strong:#d8dceb;--surface-2:#f7f8fd;--btn-bg:#6046df;--btn-ink:white;--violet:#5840cf;--violet-soft:#efedff;--shadow:0 5px 18px #22296108,0 1px 2px #22296105;--radius:18px}
+[data-theme=dark]{--bg:#101221;--ink-3:#adb4cc;--ink-2:#c3c8dd;--surface:#1a1d30;--surface-2:#23273e;--btn-bg:#6953e7;--btn-ink:white;--violet:#b3a6ff;--border:#30354c;color-scheme:dark}
+[hidden]{display:none!important}body{display:block;height:auto;font-family:"Segoe UI",system-ui,sans-serif;background:radial-gradient(ellipse at 83% 0%,#9081fa15,transparent 52%),var(--bg)}
+button,select,textarea{font:inherit;max-width:100%}button,select,summary{cursor:pointer}button:disabled{opacity:.55;cursor:default}button:focus-visible,select:focus-visible,summary:focus-visible,.manuscript:focus-visible{outline:2px solid var(--violet);outline-offset:-2px}
+header{background:var(--surface);border-bottom:1px solid var(--border)}
+.top,.main-wrap{max-width:1296px;padding:0 48px;margin:auto}.top,.brand,nav,.nav-btn,.icon,.private,.stats,.actions,footer{display:flex;align-items:center}
+.top{height:76px;justify-content:space-between;gap:16px;position:relative}.brand{font-size:22px;font-weight:750;letter-spacing:-1px;gap:9px}.brand small{font-size:11px;letter-spacing:0;color:var(--violet);background:var(--violet-soft);padding:2px 6px;border-radius:6px}
+nav{gap:5px}.nav-btn,.icon,.link{border:none;background:none;color:var(--ink-2);font-size:14px;font-weight:600}
+.nav-btn{padding:10px 15px;border-radius:10px;gap:8px}.nav-btn.active,.nav-btn:hover,.icon:hover,.btn.active-pill{background:var(--violet-soft);color:var(--violet);border-color:transparent}
+.i,.nav-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.icon{width:38px;height:38px;justify-content:center;border:1px solid var(--border);border-radius:50%}#menu{display:none}
+.main-wrap{padding-top:40px;padding-bottom:40px}.page-head{margin-bottom:26px;align-items:center}.page-head h1{font:750 36px/1.2 "Segoe UI",system-ui,sans-serif;letter-spacing:-1.3px}.page-head p{font-size:15px;margin-top:7px}.private{font-size:13px;color:var(--ink-2);gap:7px}.private svg{color:var(--green)}
+.workspace{grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);gap:24px}
+.sheet,.workspace>* , .workspace-2>*{min-width:0}.sheet-bar{min-height:68px;padding:14px 22px}.sheet-title{font-size:17px;gap:10px}.sheet-title svg,.link{color:var(--violet)}.sheet-title svg{width:21px;height:21px}
+.btn,select,.btn-primary{height:38px;border-radius:10px;font-size:13px;font-weight:600;padding:0 13px;white-space:normal;line-height:1.3}.btn-primary{min-height:42px;height:auto;padding:10px 18px}.btn-primary svg.i{width:19px;height:19px}.actions .btn-primary{font-size:15px;gap:10px;height:46px;box-shadow:0 4px 10px #6344eb29}
+select{font-weight:500;color:var(--ink-2);padding:0 8px}#sample{background:var(--surface-2);border-color:transparent;color:var(--violet);font-weight:600}
+.write{position:relative}.manuscript{font:16px/1.8 "Segoe UI",system-ui,sans-serif;display:block}.manuscript::placeholder{font-style:normal}#inputText{padding:22px 24px;min-height:220px;height:clamp(275px,38vh,490px);resize:vertical}
+#shortcuts{position:absolute;top:68px;left:24px;display:flex;gap:9px}.stats,footer{color:var(--ink-3);font-size:13px;gap:14px;flex-wrap:wrap}.stats,.actions{justify-content:space-between;padding:12px 22px;min-height:50px}.actions{gap:10px;flex-wrap:wrap;border-top:1px solid var(--border);padding:18px 22px}.link{font-size:13px;padding:0}.link:hover{text-decoration:underline}
+#result{outline:none;scroll-margin:14px}#empty{min-height:calc(clamp(275px,38vh,490px) + 133px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px}#empty h2{font-size:20px;letter-spacing:-.5px;margin:12px 0 5px}#empty p{font-size:14px;color:var(--ink-3);max-width:315px;margin:0 auto 18px}#empty svg{max-width:90%}
+footer{margin-top:20px}footer .link{margin-left:auto;color:var(--ink-3)}#patternCount:empty{display:none}
+#notice:not(:empty),#neuralBar{padding:12px 22px;font-size:13px;color:var(--ink-2);background:var(--surface-2)}#notice:not(:empty){color:var(--amber)}progress{width:100%;accent-color:var(--violet)}
+#report{animation:show .24s ease}#report h4{margin:12px 0 8px}.note,#reason,.verdict-sub{font-size:13px;color:var(--ink-2)}#metrics,.modes{margin:14px 0}#metrics{border-block:1px solid var(--border);padding:12px 0}summary{color:var(--violet);font-weight:600}.proofread,.para-map,.sheet-body{overflow-wrap:anywhere}.tri-card{min-width:0}.tri-card .tc-lbl{font-size:11px}.sheet-body .btn-primary{max-width:100%}
+@keyframes show{from{opacity:.25;transform:translateY(4px)}}
+@media(max-width:1100px){.top,.main-wrap{padding-inline:22px}.nav-btn{padding:9px}.workspace{gap:16px}.actions .btn-primary{width:100%;justify-content:center}}
+@media(max-width:920px){.workspace,.workspace-2{grid-template-columns:minmax(0,1fr)}.top{height:62px;gap:10px}.brand{margin-right:auto;font-size:20px}#menu{display:flex}nav{display:none}nav.expanded{display:grid;position:absolute;top:100%;left:0;right:0;z-index:5;padding:12px 18px;background:var(--surface);box-shadow:var(--shadow)}.nav-btn{padding:12px}.main-wrap{padding-top:22px}.private{display:none}.page-head{margin-bottom:16px}.page-head h1{font-size:28px}.page-head p{font-size:14px}#empty{min-height:280px}#empty svg{width:165px}.actions .btn-primary{width:auto}}
+@media(max-width:600px){.top,.main-wrap{padding-inline:14px}.sheet-bar,.sheet-body,.stats,.actions{padding:12px 14px}.sheet-bar{min-height:56px}.sheet-title{font-size:15px;gap:6px}.sheet-title svg{width:18px}#inputText{height:27vh;min-height:185px;padding:16px}#shortcuts{left:15px;top:60px}.stats{min-height:40px;font-size:12px}.actions .btn-primary,.actions .controls{width:100%;justify-content:center}.actions select{flex:1;min-width:0}.btn,select{padding-inline:8px;font-size:12px}.tri-card{padding:8px 5px}.tri-card .tc-lbl{font-size:9px}.gauge-wrap{flex-wrap:wrap}.page-head p{line-height:1.45}.sheet-bar .controls{min-width:0}.sheet-body .controls{flex-wrap:wrap}.deep-grid{grid-template-columns:1fr}.actions{gap:12px}#sample{max-width:49%}.note{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{header,footer,.private,.modes,.page-head p,#empty{display:none!important}html[data-theme]{color-scheme:light;--surface:white;--surface-2:white;--ink:black;--ink-2:#333;--ink-3:#444;--violet:#443999;--green:#175535;--amber:#854500;--accent:#ab2430}.sheet,.proofread,.para-map{overflow:visible!important}.tri-cards,.para-item,.gauge-wrap{break-inside:avoid}#report{animation:none}*{print-color-adjust:exact}}
+[data-theme=dark]{--ink:#f3f4ff;--violet-soft:#35305b;--border-strong:#464b67}
+[data-theme=dark] .gauge-track{stroke:#373e5a}
+#report .proofread{font:15px/1.85 "Segoe UI",system-ui,sans-serif}
+#report .verdict-sub,#confTier{font-family:inherit}
+#report .st-selected{outline:1px solid currentColor}
+#report .tri-card .tc-lbl{letter-spacing:0}
+#scoreSub{line-height:1.45}
+@media print{html[data-theme=dark]{--ink:#111;--violet-soft:#e9e5ff;--surface:#fff;--ink-2:#333;--surface-2:#f6f5fc}#report .gauge-fill,.comp-bar div{transition:none}}
 </style>
 </head>
 <body>
 
-<aside class="sidebar">
-  <div>
-    <div class="brand">
-      <div class="mark">FH</div>
-      <div>
-        <span class="brand-name">ForsH VeriText</span>
-        <span class="brand-sub">v4.1 &middot; Deep Forensic</span>
-      </div>
-    </div>
-
-    <div class="nav-group-label">Forensik Teks</div>
-    <nav class="nav-list">
-      <button class="nav-btn active" onclick="switchTab('detect', this)">
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+<symbol id="scan" viewBox="0 0 24 24"><path d="M3 8V5q0-2 2-2h3m8 0h3q2 0 2 2v3m0 8v3q0 2-2 2h-3m-8 0H5q-2 0-2-2v-3M2 12h20M8 8h8M8 16h5"/></symbol></defs></svg>
+<header><div class="top">
+<div class="brand"><svg width="36" height="36" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#6046e9"/><path d="M7 11l10 17 12-20-7 2-5 9-4-8z" fill="white"/><path d="M7 11l6 0 4 8v9z" fill="#b7b4ff"/></svg>VeriText <small>4.2</small></div>
+<nav id="tools"><button class="nav-btn active" onclick="switchTab('detect', this)">
         <svg viewBox="0 0 24 24"><path d="M12 3l8 4v6c0 5-3.5 7.5-8 8-4.5-.5-8-3-8-8V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
         AI Detector
-      </button>
-      <button class="nav-btn" onclick="switchTab('plag', this)">
+      </button><button class="nav-btn" onclick="switchTab('plag', this)">
         <svg viewBox="0 0 24 24"><rect x="4" y="4" width="11" height="14" rx="2"/><path d="M9 20h9a2 2 0 0 0 2-2V8"/></svg>
-        Cek Plagiarisme
-      </button>
-    </nav>
-
-    <div class="nav-group-label">Studio Penulisan</div>
-    <nav class="nav-list">
-      <button class="nav-btn" onclick="switchTab('rewrite', this)">
+        Kemiripan
+      </button><button class="nav-btn" onclick="switchTab('rewrite', this)">
         <svg viewBox="0 0 24 24"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/></svg>
-        Rewrite Multi-Gaya
-      </button>
-      <button class="nav-btn" onclick="switchTab('research', this)">
+        Parafrase
+      </button><button class="nav-btn" onclick="switchTab('research', this)">
         <svg viewBox="0 0 24 24"><path d="M6 4h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M14 4v5h5"/><path d="M8 13h8M8 17h5"/></svg>
-        Studio Karya Ilmiah
-      </button>
-      <button class="nav-btn" onclick="switchTab('builder', this)">
+        Riset
+      </button><button class="nav-btn" onclick="switchTab('builder', this)">
         <svg viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
-        Prompt &amp; Skill Builder
-      </button>
-    </nav>
-    <div class="sidebar-badge">
-      <strong>100% Gratis &amp; Transparan</strong>
-      10 Sinyal Forensik Glass-Box + Pagar Anti-False-Positive. Tanpa paywall, tanpa server berbayar.
-    </div>
-  </div>
-
-  <div class="sidebar-foot">
-    <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">
-      <span>Mode Gelap</span>
-      <svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-    </button>
-    <div class="foot-meta">100% lokal di browser &middot; Tanpa server &middot; Open-Source MIT</div>
-  </div>
-</aside>
-
-<main class="main-wrap">
-
-  <!-- TAB 1: AI DETECTOR -->
-  <section id="tab-detect">
-    <div class="page-head">
-      <div>
-        <h1>AI Detector &amp; Forensik Naskah</h1>
-        <p>Deteksi 3-kelas transparan (Manusia · Polesan Alat · AI Halus) dengan 10 sinyal forensik, peta risiko per paragraf, dan pagar anti-false-positive KTI/ESL.</p>
-        <div class="hero-pills">
-          <span class="hero-pill">10 Sinyal Glass-Box</span>
-          <span class="hero-pill">147 Pola AI + 100+ Tortured</span>
-          <span class="hero-pill">Peta Risiko Paragraf</span>
-          <span class="hero-pill">Ekspor PDF Gratis</span>
-        </div>
-      </div>
-      <div class="controls">
-        <select id="engineMode" onchange="onEngineModeChange()">
-          <option value="fast">Mesin: Forensik Cepat (Offline 0ms)</option>
-          <option value="neural_browser">Mesin: Hybrid Neural Browser (Transformers.js)</option>
-        </select>
-        <select id="langSelect">
-          <option value="auto">Bahasa: Auto (ID + EN)</option>
-          <option value="id">Indonesia</option>
-          <option value="en">English</option>
-        </select>
-        <button class="btn" onclick="exportForensicPdf()" title="Cetak atau Simpan Laporan PDF Gratis">
-          <svg viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-          PDF
-        </button>
-        <button class="btn-primary" onclick="runDetect()">
-          <svg viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-          Analisis Naskah
-        </button>
-      </div>
-    </div>
-
-    <div id="neuralBar" class="sheet hidden" style="margin-bottom:16px;padding:12px 16px">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
-        <div id="neuralStatus" style="font-size:12.5px;color:var(--ink-2)"><strong>Hybrid Neural Browser (Gratis 100%):</strong> Mengunduh model ONNX (~50 MB) 1&times; ke cache browser lalu menggabungkannya dengan 10 sinyal forensik lokal.</div>
-      </div>
-      <div id="neuralProgWrap" class="meter hidden" style="margin-top:8px"><div id="neuralProgBar" style="width:0%;background:var(--blue)"></div></div>
-    </div>
-
-    <div class="workspace">
-      <div class="sheet">
-        <div class="sheet-bar">
-          <span class="sheet-title">Lembar Naskah</span>
-          <div class="controls">
-            <button class="btn" onclick="loadSample('human_id')">Manusia</button>
-            <button class="btn" onclick="loadSample('subtle_id')">AI Halus</button>
-            <button class="btn" onclick="loadSample('blend_id')">Campuran</button>
-            <button class="btn" onclick="loadSample('ai_id')">AI Murni</button>
-            <button class="btn" onclick="loadSample('tortured_en')">Tortured (EN)</button>
-          </div>
-        </div>
-        <textarea id="inputText" class="manuscript" placeholder="Tempel paragraf tulisan ilmiah, esai, atau artikel minimal 50 kata (kode/JSON otomatis ditolak)..."></textarea>
-        <div class="sheet-foot">
-          <span class="mono" id="basicStats">0 kata &middot; 0 kalimat &middot; 0 paragraf</span>
-          <div class="controls">
-            <button class="btn" onclick="document.getElementById('jsonFile').click()">Impor Pola JSON</button>
-            <input type="file" id="jsonFile" accept=".json" class="hidden" onchange="importPatterns(event)">
-            <span class="mono" id="patternCount">147 Pola AI &middot; 100+ Tortured &middot; 20 Editor &middot; 85+ Whitelist</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="sheet">
-        <div class="sheet-bar">
-          <span class="sheet-title">Laporan Forensik Glass-Box</span>
-          <div class="controls">
-            <button class="btn active-pill" id="modeSentBtn" onclick="setHighlightMode('sentence')">Stabilo</button>
-            <button class="btn" id="modePhraseBtn" onclick="setHighlightMode('phrase')">Frasa</button>
-            <button class="btn" id="modeParaBtn" onclick="setHighlightMode('paragraph')">Peta Paragraf</button>
-          </div>
-        </div>
-        <div class="sheet-body">
-          <div class="gauge-wrap">
+        Prompt
+      </button></nav>
+<button class="icon" id="themeBtn" onclick="toggleTheme()" aria-label="Ganti tema"><span hidden>Mode Gelap</span><svg class="i" viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg></button>
+<button class="icon" id="menu" aria-label="Menu studio" aria-expanded="false" onclick="this.setAttribute('aria-expanded',by('tools').classList.toggle('expanded'))"><svg class="i" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+</div></header>
+<main class="main-wrap"><section id="tab-detect">
+<div class="page-head"><div><h1>AI Detector</h1><p>Periksa pola bahasa dan indikasi AI pada naskah.</p></div>
+<div class="private"><svg class="i" viewBox="0 0 24 24"><path d="M12 2l8 3v6q0 7-8 11-8-4-8-11V5zM8 12l3 3 5-6"/></svg>Diproses di perangkat Anda</div></div>
+<div class="workspace">
+<div class="sheet editor">
+<div class="sheet-bar"><span class="sheet-title"><svg class="i" viewBox="0 0 24 24"><path d="M14 3H5v18h14V8l-5-5v5h5M9 12h6m-6 4h4"/></svg>Naskah</span>
+<select aria-label="Gunakan contoh naskah" id="sample" onchange="if(this.value)loadSample(this.value);this.value=''"><option value="">Coba contoh</option><option value="human_id">Manusia</option><option value="subtle_id">AI halus</option><option value="blend_id">Campuran</option><option value="ai_id">AI murni</option><option value="tortured_en">Frasa janggal (EN)</option></select></div>
+<div class="write"><textarea id="inputText" aria-label="Isi naskah" class="manuscript" placeholder="Tulis atau tempel naskah di sini…"></textarea>
+<div id="shortcuts"><button class="btn" onclick="pasteText()"><svg class="i" viewBox="0 0 24 24"><path d="M8 5H5v16h14V5h-3M8 3h8v5H8zM9 13h6m-6 4h4"/></svg>Tempel teks</button>
+<button class="btn" onclick="by('txt').click()"><svg class="i" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg>Buka .txt</button></div></div>
+<input hidden type="file" id="txt" accept=".txt,text/plain">
+<div class="stats"><span id="basicStats"></span><button class="link" id="clear" onclick="replaceText('')">Bersihkan</button></div>
+<div id="notice" role="status"></div>
+<div class="actions"><div class="controls"><select id="langSelect" aria-label="Bahasa naskah"><option value="auto">Bahasa otomatis</option><option value="id">Indonesia</option><option value="en">English</option></select>
+<select id="engineMode" aria-label="Mesin analisis"><option value="fast">Lokal cepat</option><option value="neural_browser">Hybrid neural</option></select></div>
+<button class="btn-primary" onclick="runDetect()"><svg class="i"><use href="#scan"/></svg>Analisis naskah</button></div>
+<div id="neuralBar" hidden><div id="neuralStatus"></div><progress id="progress" value="0" max="100"></progress></div>
+</div>
+<div class="sheet" id="result" tabindex="-1" aria-label="Hasil analisis">
+<div class="sheet-bar"><span class="sheet-title"><svg class="i" viewBox="0 0 24 24"><path d="M4 4v16h16M9 15v-5m5 5V5m5 10v-3"/></svg>Hasil analisis</span><button class="btn" id="pdf" disabled onclick="exportForensicPdf()"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>PDF</button></div>
+<div id="empty"><svg viewBox="0 0 280 166" width="255" aria-hidden="true">
+<defs><linearGradient id="paper" x2="0.35" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e5e4ff"/></linearGradient><linearGradient id="beam"><stop stop-color="#ab9bff" stop-opacity="0"/><stop offset=".5" stop-color="#5e43f3"/><stop offset="1" stop-color="#ab9bff" stop-opacity="0"/></linearGradient></defs>
+<circle cx="140" cy="83" r="77" fill="#8a77ff" opacity=".08"/><ellipse cx="140" cy="83" rx="116" ry="44" transform="rotate(-18 140 83)" fill="none" stroke="#ac9bfa" stroke-dasharray="4 5"/>
+<rect x="98" y="34" width="86" height="108" rx="13" fill="#bcb3ff" transform="rotate(12 141 88)"/>
+<g transform="rotate(-8 140 83)"><rect x="95" y="24" width="86" height="111" rx="12" fill="url(#paper)" stroke="#a599f8" stroke-width="1.5"/><path stroke="#a99df4" stroke-width="5" stroke-linecap="round" d="M111 46h28m-28 14h53m-53 13h46m-46 14h52m-52 14h36m-36 13h48"/></g>
+<path stroke="#7254ee" stroke-width="3" fill="none" stroke-linecap="round" d="M77 64V53q0-5 5-5h11m94 0h11q5 0 5 5v11m0 36v11q0 5-5 5h-11m-94 0H82q-5 0-5-5v-11"/>
+<path stroke="url(#beam)" stroke-width="4" d="M34 82h212"/><path d="M213 17q2 11 12 12-10 1-12 12-2-11-12-12 10-1 12-12M56 103l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#826af4"/><circle cx="46" cy="58" r="4" fill="#af9fff"/></svg>
+<h2>Belum ada hasil</h2><p>Masukkan minimal 50 kata dan 250 karakter, lalu pilih <strong>Analisis naskah</strong> untuk melihat skor dan sorotan kalimat.</p></div>
+<div id="report" hidden class="sheet-body" aria-live="polite">
+<div class="gauge-wrap">
             <svg class="gauge-svg" viewBox="0 0 120 76">
               <path class="gauge-track" d="M 14 66 A 46 46 0 0 1 106 66" />
               <path class="gauge-fill" id="gaugeArc" d="M 14 66 A 46 46 0 0 1 106 66" stroke-dasharray="144.5" stroke-dashoffset="144.5" />
@@ -438,20 +326,20 @@
             </div>
           </div>
 
-          <div class="tri-cards">
+          <p id="reason"></p><h4>Proporsi kalimat</h4><div class="tri-cards">
             <div class="tri-card ai"><span class="tc-lbl">Kuat AI</span><span class="tc-val" id="pctAI">0%</span></div>
-            <div class="tri-card blend"><span class="tc-lbl">Polesan / Blend</span><span class="tc-val" id="pctBlend">0%</span></div>
-            <div class="tri-card human"><span class="tc-lbl">Tulisan Sendiri</span><span class="tc-val" id="pctHuman">100%</span></div>
+            <div class="tri-card blend"><span class="tc-lbl">Campuran</span><span class="tc-val" id="pctBlend">0%</span></div>
+            <div class="tri-card human"><span class="tc-lbl">Alami</span><span class="tc-val" id="pctHuman">—</span></div>
           </div>
           <div class="comp-bar">
             <div id="barAI" style="width:0%;background:var(--accent)"></div>
             <div id="barBlend" style="width:0%;background:var(--amber)"></div>
-            <div id="barHuman" style="width:100%;background:var(--green)"></div>
+            <div id="barHuman" style="width:0%;background:var(--green)"></div>
           </div>
 
           <div class="status-row" id="forensicFlags"></div>
 
-          <div class="signal-row"><div class="signal-head"><span>Kepadatan Klise LLM</span><span id="mPhrase">0%</span></div><div class="meter accent"><div id="bPhrase" style="width:0%"></div></div></div>
+          <details id="metrics"><summary>Rincian sinyal deteksi</summary><div class="signal-row"><div class="signal-head"><span>Kepadatan Klise LLM</span><span id="mPhrase">0%</span></div><div class="meter accent"><div id="bPhrase" style="width:0%"></div></div></div>
           <div class="signal-row"><div class="signal-head"><span>Tortured Phrases / Jejak Editor AI</span><span id="mTort">0%</span></div><div class="meter amber"><div id="bTort" style="width:0%"></div></div></div>
           <div class="signal-row"><div class="signal-head"><span>Kepadatan Leksikal &amp; Nominalisasi</span><span id="mDens">0%</span></div><div class="meter amber"><div id="bDens" style="width:0%"></div></div></div>
           <div class="signal-row"><div class="signal-head"><span>Pola Struktur &amp; Kompresi AI</span><span id="mStruct">0%</span></div><div class="meter accent"><div id="bStruct" style="width:0%"></div></div></div>
@@ -468,31 +356,27 @@
             </div>
           </details>
 
-          <div class="proofread" id="highlightOut">Stabilo kalimat (Merah: AI, Kuning: Polesan/Blend, Hijau: Tulisan Sendiri) akan tampil di sini. Klik kalimat mana saja untuk melihat bukti forensik &amp; saran perbaikan.</div>
+          </details><div class="controls modes"><button class="btn active-pill" id="modeSentBtn" onclick="setHighlightMode('sentence')">Kalimat</button>
+            <button class="btn" id="modePhraseBtn" onclick="setHighlightMode('phrase')">Frasa</button>
+            <button class="btn" id="modeParaBtn" onclick="setHighlightMode('paragraph')">Paragraf</button></div><div class="proofread" id="highlightOut">Stabilo kalimat (Merah: AI, Kuning: Polesan/Blend, Hijau: Tulisan Sendiri) akan tampil di sini. Klik kalimat mana saja untuk melihat bukti forensik &amp; saran perbaikan.</div>
           <div class="para-map hidden" id="paraMapOut"></div>
           <div class="audit-box hidden" id="sentAuditBox"></div>
           <div class="legend" id="hlLegend">
             <span><i class="swatch" style="background:var(--accent)"></i>Kuat AI</span>
-            <span><i class="swatch" style="background:var(--amber)"></i>Human-Blend</span>
-            <span><i class="swatch" style="background:var(--green)"></i>Tulisan Sendiri</span>
+            <span><i class="swatch" style="background:var(--amber)"></i>Campuran</span>
+            <span><i class="swatch" style="background:var(--green)"></i>Alami</span>
           </div>
-          <details class="footnote" style="cursor:pointer">
-            <summary style="font-weight:600;color:var(--ink-2)">Kenapa skor kecil (1%–20%) tidak langsung berarti AI?</summary>
-            <div style="margin-top:6px;line-height:1.55">
-              Mengacu pada uji 800.000 dokumen manusia asli (standar Turnitin), detektor statistik wajar memunculkan <em>noise</em> kecil <strong>1%–20%</strong> pada tulisan ilmiah yang rapi. Karena itu, skor di bawah <strong>20%–25%</strong> dikategorikan <strong>Aman &middot; Tulisan Manusia</strong> dan bukan bukti penulisan AI.
-            </div>
-          </details>
-          <div class="controls" style="margin-top:14px">
+          <p class="note">Skor mengukur kemiripan pola bahasa dengan teks AI. Periksa konteks dan riwayat penulisan sebelum menarik kesimpulan.</p><div class="controls" style="margin-top:14px">
             <button class="btn-primary" style="flex:1;justify-content:center" onclick="runQuickParaphraseCompare()">
               <svg viewBox="0 0 24 24"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/></svg>
-              Parafrase &amp; Bandingkan (Sebelum &rarr; Sesudah)
+              Bandingkan hasil parafrase
             </button>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- BEFORE vs AFTER COMPARISON PANEL -->
+    <footer><span>ForsH VeriText · v4.2</span><button class="link" onclick="by('jsonFile').click()">Impor pola JSON</button><input type="file" hidden id="jsonFile" accept=".json" onchange="importPatterns(event)"><span id="patternCount"></span></footer>
     <div class="sheet hidden" id="comparePanel" style="margin-top:20px">
       <div class="sheet-bar">
         <span class="sheet-title">Perbandingan Sebelum &amp; Sesudah Parafrase</span>
@@ -531,7 +415,7 @@
   <section id="tab-plag" class="hidden">
     <div class="page-head">
       <div>
-        <h1>Cek Kemiripan Lokal (Turnitin-Lite)</h1>
+        <h1>Cek kemiripan teks</h1>
         <p>Robust Winnowing (salin-tempel persis) + Sentence Smooth TF-IDF &amp; Dice Gate (parafrase ringan), 100% di browser.</p>
       </div>
       <div class="controls">
@@ -580,7 +464,7 @@
   <section id="tab-rewrite" class="hidden">
     <div class="page-head">
       <div>
-        <h1>Rewrite Multi-Gaya &amp; Pembersih Klise</h1>
+        <h1>Parafrase</h1>
         <p>Sesuaikan register bahasa (Academic, Formal, Semi-Formal, Natural, Ringkas) + auto-fix EYD V &amp; pleonasme secara lokal.</p>
       </div>
       <div class="controls">
@@ -629,10 +513,10 @@
   <section id="tab-research" class="hidden">
     <div class="page-head">
       <div>
-        <h1>Studio Karya Ilmiah &amp; Riset</h1>
-        <p>Audit struktur IMRAD, 60 kata tidak baku EYD V/KBBI VI (nol false alarm), cek sitasi APA 7/IEEE &amp; kalimat efektif.</p>
+        <h1>Studio riset</h1>
+        <p>Audit struktur IMRAD, 60 kata tidak baku EYD V/KBBI VI, cek sitasi APA 7/IEEE &amp; kalimat efektif.</p>
       </div>
-      <button class="btn-primary" onclick="checkResearch()">Cek Naskah (dari Tab 1)</button>
+      <button class="btn-primary" onclick="checkResearch()">Periksa teks AI Detector</button>
     </div>
     <div class="workspace-2">
       <div class="sheet">
@@ -669,7 +553,7 @@
   <section id="tab-builder" class="hidden">
     <div class="page-head">
       <div>
-        <h1>Prompt &amp; Skill AI Builder</h1>
+        <h1>Pembuat prompt</h1>
         <p>Rancang System Prompt atau file Skill kustom yang padat, terstruktur, dan tahan model ringan untuk Gemini, ChatGPT, atau Claude.</p>
       </div>
       <button class="btn-primary" onclick="generateSkillPrompt()">Buat Skill / Prompt</button>
@@ -1799,7 +1683,7 @@ function switchTab(id, btn) {
   ['detect','plag','rewrite','research','builder'].forEach(t => document.getElementById('tab-'+t).classList.add('hidden'));
   document.getElementById('tab-'+id).classList.remove('hidden');
   document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
+  btn.classList.add('active'); by('tools').classList.remove('expanded');by('menu').setAttribute('aria-expanded','false');window.scrollTo(0,0);
 }
 function escapeHtml(s) { return s.replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
 function escapeRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
@@ -1983,7 +1867,7 @@ function inspectSentence(idx) {
   const target = document.querySelector(`#highlightOut mark[data-sidx="${idx}"]`);
   if (target) target.classList.add('st-selected');
   const badgeColor = item.tier === 'ai' ? 'var(--accent)' : item.tier === 'blend' ? 'var(--amber)' : 'var(--green)';
-  const tierLabel = item.tier === 'ai' ? 'Indikasi Kuat AI' : item.tier === 'blend' ? 'Polesan Alat / Hibrida' : 'Cenderung Manusia (Aman)';
+  const tierLabel = item.tier === 'ai' ? 'Indikasi Kuat AI' : item.tier === 'blend' ? 'Polesan Alat / Hibrida' : 'Indikasi AI rendah';
   const listHtml = item.reasons.length
     ? '<ul>' + item.reasons.slice(0, 4).map(r => `<li>${escapeHtml(r)}</li>`).join('') + '</ul>'
     : '<ul><li>Tidak ditemukan klise AI, jejak editor, atau pola struktural kaku.</li></ul>';
@@ -2010,7 +1894,7 @@ function setHighlightMode(mode) {
     if (LAST_DETECT_HTML[mode]) hlOut.innerHTML = LAST_DETECT_HTML[mode];
   }
   document.getElementById('hlLegend').innerHTML = mode === 'sentence'
-    ? '<span><i class="swatch" style="background:var(--accent)"></i>Kuat AI</span><span><i class="swatch" style="background:var(--amber)"></i>Polesan / Blend</span><span><i class="swatch" style="background:var(--green)"></i>Tulisan Sendiri</span>'
+    ? '<span><i class="swatch" style="background:var(--accent)"></i>Kuat AI</span><span><i class="swatch" style="background:var(--amber)"></i>Campuran</span><span><i class="swatch" style="background:var(--green)"></i>Alami</span>'
     : mode === 'phrase'
     ? '<span><i class="swatch" style="background:var(--accent)"></i>Pola AI</span><span><i class="swatch" style="background:var(--amber)"></i>Tortured / Parafrase</span><span><i class="swatch" style="background:var(--green)"></i>Whitelist Akademik</span>'
     : '<span><i class="swatch" style="background:var(--accent)"></i>Paragraf Risiko Tinggi (&ge;60%)</span><span><i class="swatch" style="background:var(--amber)"></i>Polesan (30–59%)</span><span><i class="swatch" style="background:var(--green)"></i>Aman (&lt;30%)</span>';
@@ -2209,9 +2093,9 @@ function analyzeTextV3(raw) {
     cHuman++; return `<mark class="st-human" data-sidx="${idx}" onclick="inspectSentence(${idx})" title="Klik untuk lihat alasan detail">${escapeHtml(sent)}</mark>`;
   });
   const scoredS = Math.max(1, cAI + cBlend + cHuman);
-  const pAI = Math.round(cAI / scoredS * 100), pBlend = Math.round(cBlend / scoredS * 100), pHuman = Math.max(0, 100 - pAI - pBlend);
+  const pAI = Math.round(cAI / scoredS * 100), pBlend = Math.min(100-pAI,Math.round(cBlend / scoredS * 100)), pHuman = Math.max(0, 100 - pAI - pBlend);
 
-  // Calibrated 3-Class Score Fusion (v4.1 — Monotonic Fusion: 1 cliche NEVER drops score below Subtle-AI score!)
+  // Calibrated 3-Class Score Fusion (v4.2 — Monotonic Fusion: 1 cliche NEVER drops score below Subtle-AI score!)
   const commaPer100 = ((prose.match(/,/g) || []).length / Math.max(1, N)) * 100;
   let subtleScore = burstAI * 0.42 + structAI * 0.38 + editorScore * 0.32 + densAI * 0.16 + lexAI * 0.06 + (pBlend * 0.24) + (commaPer100 >= 6.5 && cv <= 0.24 ? 10 : 0);
   const strongStruct = (structAI >= 38 || editorScore >= 20 || (densAI >= 55 && cv <= 0.26));
@@ -2253,9 +2137,6 @@ function analyzeTextV3(raw) {
   let finalPct = Math.max(0, Math.min(99, Math.round(rawScore)));
   if (N < 100 && finalPct > 25 && finalPct < 85) finalPct = Math.round(50 + (finalPct - 50) * Math.sqrt(N / 100));
 
-  const isToolEdited = (phraseScore === 0 && tortScore === 0 && finalPct >= 30 && finalPct < 60);
-  const verdict = finalPct < 30 ? 'Cenderung Ditulis Manusia' : isToolEdited ? 'Indikasi Polesan Alat / Hibrida' : finalPct < 60 ? 'Human-Blend / Campuran' : 'Indikasi Kuat AI / AI Halus';
-
   // v4.0 Claude 5 Deep Forensic Signals (PPE, CDS, ISC, PVC, LZW) + Micro-Calibration (zero FP impact)
   let deepSig = null;
   let deepBonus = 0;
@@ -2283,6 +2164,49 @@ function analyzeTextV3(raw) {
       }
     } catch (_) {}
   }
+
+  // Discourse evidence for Indonesian exposition. Never infer authorship from first person.
+  let discourse='';
+  if(detectedLang==='id'&&sentences.length>=5&&N>=75){
+    const units=sentences.map(s=>s.toLowerCase());
+    const lengths=units.map(s=>s.split(/\s+/).length);
+    const tail=units.at(-1);
+    const transitions=units.filter(s=>/^(?:namun|dengan |sebagai |pada |selain |meskipun |oleh |jika |sebaliknya|sementara |misalnya|selanjutnya|dalam )/.test(s)).length;
+    const short=lengths.filter(n=>n<=10).length;
+    const contrasts=units.filter(s=>/\b(?:tidak|bukan|tetapi|belum|hanya|namun|melainkan|meskipun)\b/.test(s)).length;
+    const uniform=lengths.every(n=>n>=5&&n<=25)&&cv<.39;
+    const wraps=lengths.at(-1)>=Math.max(14,N/units.length*1.2)&&/\b(?:dan|serta|atau|tetapi|melainkan|agar)\b/.test(tail);
+    const instructional=/\b(?:responden|sampel|instrumen|angket|analisis data|pengumpulan data)\b/g;
+    const method=(lower.match(instructional)||[]).length>=3;
+    const personal=/\b(saya|kami|aku|kita)\b/.test(lower);
+    const grounded=emp.nonRound>=2||/\b\d{4}\b/.test(lower);
+    if(personal&&uniform&&!grounded&&contrasts>=1&&/\b(?:bahwa|padahal)\b/.test(units.slice(-2).join(' '))){
+      discourse='Narasi pribadi berakhir dengan simpulan umum. Pola ini mudah ditiru. Skor rendah tidak memastikan siapa penulisnya. Periksa draf atau catatan sumber.';
+    }
+    if(personal&&grounded&&wlHits.length>=2&&!phraseScore&&!tortScore&&!editorScore&&finalPct<60){
+      finalPct=Math.round(finalPct*.7);
+      discourse='Catatan pengamatan dengan data numerik dan ungkapan akademik. Keseragaman gaya mendapat bobot lebih rendah.';
+    }else if(method&&contextGuardActive&&!phraseScore&&!tortScore&&!editorScore&&finalPct<60){
+      finalPct=Math.round(finalPct*.55);
+      discourse='Istilah metode penelitian yang berulang mengurangi bobot keseragaman struktur.';
+    }else if(!grounded&&!personal&&!method&&!contextGuardActive&&uniform&&editorScore<20){
+      const split=short>=3&&wraps&&contrasts>=2&&transitions>=2;
+      const gloss=units.length>=8&&transitions>=2&&contrasts>=2&&(short>=2||(short>=1&&wraps));
+      const enumerations=units.filter(s=>/,[^,]+,\s+(dan|atau|serta)\b/.test(s)).length;
+      const sequence=units.length>=7&&transitions>=3&&enumerations>=1&&short>=2&&cv<.3;
+      const list=short===0&&cv<.25&&rule3Hits>=1&&lexDens.avgLen>=5.8&&wraps;
+      if(split||gloss||list||sequence){
+        const signals=[split,gloss,list,sequence,transitions>=3,contrasts>=3,wraps,short>=4,enumerations>0,transitions>=4].filter(Boolean).length;
+        const boost=Math.min(63,12*signals);
+        finalPct=Math.min(99,finalPct+Math.round(boost*Math.max(0,1-finalPct/80)));
+        discourse=(sequence?'Deret istilah dan transisi berulang. ':list?'Deret istilah, ritme seragam dan penutup panjang.':'Kalimat pendek diselingi transisi dan kontras berulang. ')+
+          ' '+transitions+' pembuka transisi, '+short+' kalimat singkat. Pola ini juga dapat muncul dalam tulisan manusia.';
+      }
+    }
+  }
+  const isToolEdited=phraseScore===0&&tortScore===0&&finalPct>=30&&finalPct<60;
+  const verdict=labelFor(finalPct);
+  if(!discourse)discourse='Ditemukan '+llmHits.length+' pola frasa dan '+tortHits.length+' frasa janggal. Variasi panjang kalimat '+(cv<.2?'rendah':cv<.4?'sedang':'tinggi')+'.';
 
   // v4.0 Per-Paragraph Risk Map (evaluates each prose paragraph individually)
   const paraRisks = [];
@@ -2314,8 +2238,9 @@ function analyzeTextV3(raw) {
     // Anchor gently toward document verdict when paragraph has flat rhythm + zero clichés
     if (pHitCount === 0 && pSents.length >= 2 && pCv <= 0.22 && finalPct >= 60) pScore = Math.max(pScore, Math.round(finalPct * 0.78));
     pScore = Math.max(0, Math.min(98, Math.round(pScore)));
+    if(paras.length===1){pScore=finalPct;pReasons.push('Satu paragraf, menggunakan indeks lokal dokumen')}
     const pTier = pScore >= 60 ? 'high' : pScore >= 30 ? 'mid' : 'low';
-    const pLabel = pTier === 'high' ? 'Kuat AI' : pTier === 'mid' ? 'Polesan / Blend' : 'Aman (Manusia)';
+    const pLabel = pTier === 'high' ? 'Kuat AI' : pTier === 'mid' ? 'Campuran' : 'Indikasi rendah';
     paraRisks.push({
       idx: paraRisks.length + 1, words: pWords.length, cv: pCv, score: pScore, tier: pTier, label: pLabel,
       reasons: pReasons.length ? pReasons.join(' · ') : 'Variasi kalimat & kosakata alami',
@@ -2332,48 +2257,30 @@ function analyzeTextV3(raw) {
   }
 
   return {
-    abstain: false, finalPct, verdict, isToolEdited, detectedLang, N, sentences, paras, s0, s1, styleShift, deepSig, paraRisks,
+    abstain: false, discourse, finalPct, verdict, isToolEdited, detectedLang, N, sentences, paras, s0, s1, styleShift, deepSig, paraRisks,
     phraseScore, tortScore, editorScore, densAI, structAI, burstAI, lexAI,
     cv, lag1Delta, emp, eslGuardActive, contextGuardActive, highTort,
     llmHits, tortHits, editorHits, wlHits, sentAudit, sentHtmlParts, pAI, pBlend, pHuman, topFlagIdx, prose
   };
 }
 
-function runDetect() {
-  const raw = document.getElementById('inputText').value.trim();
-  if (!raw) return;
-  const box = document.getElementById('sentAuditBox');
-  if (box) box.classList.add('hidden');
-
-  const res = analyzeTextV3(raw);
-  if (res.abstain && res.nonProseType) {
-    setGauge('gaugeArc', 0, '--blue');
-    document.getElementById('scoreNum').textContent = 'N/A';
-    document.getElementById('scoreBadge').textContent = `Bukan Prosa (${res.nonProseType})`;
-    document.getElementById('scoreSub').textContent = 'AI Detector hanya menganalisis paragraf tulisan ilmiah/prosa, bukan file JSON atau kode program.';
-    document.getElementById('confTier').textContent = 'ABSTAIN · NON_PROSE';
-    document.getElementById('forensicFlags').innerHTML = `<span class="chip info"><i class="dot"></i>Guard Aktif: ${res.nonProseType} tidak dinilai sebagai prosa</span>`;
-    document.getElementById('highlightOut').textContent = 'Tips: Untuk memuat database pola JSON, gunakan tombol "Impor Pola JSON" di bagian bawah editor.';
-    return;
+function runDetect(){
+  resetReport();
+  const raw=by('inputText').value.trim();
+  const res=analyzeTextV3(raw);
+  if(!raw||res.abstain){
+    by('notice').textContent=res.nonProseType?'Masukkan prosa, bukan kode atau JSON.':'Masukkan setidaknya 50 kata dan 250 karakter prosa di luar kutipan dan daftar pustaka.';
+    by('inputText').focus(); return;
   }
-
-  document.getElementById('basicStats').textContent = `${res.N} kata \u00B7 ${res.sentences.length} kalimat \u00B7 ${res.paras.length} paragraf`;
+  by('empty').hidden=true;by('report').hidden=false;by('pdf').disabled=false;
+  by('reason').textContent=res.discourse;
+  by('result').focus({preventScroll:true});
+  if(innerWidth<=920)by('result').scrollIntoView({block:'start'});
   const flags = [];
   if (res.s0.zwCount > 0) flags.push(`<span class="chip high"><i class="dot"></i>Zero-Width (${res.s0.zwCount})</span>`);
   if (res.s0.homoCount > 0) flags.push(`<span class="chip high"><i class="dot"></i>Homoglyph (${res.s0.homoCount})</span>`);
   if (res.s1.bibExcluded) flags.push(`<span class="chip info"><i class="dot"></i>Daftar Pustaka Dikecualikan</span>`);
   if (res.s1.quoteExcluded > 0) flags.push(`<span class="chip info"><i class="dot"></i>${res.s1.quoteExcluded} Kutipan Dikecualikan</span>`);
-
-  if (res.abstain && res.tooShort) {
-    setGauge('gaugeArc', 0, '--ink-3');
-    document.getElementById('scoreNum').textContent = 'N/A';
-    document.getElementById('scoreBadge').textContent = 'Abstain (<50 Kata)';
-    document.getElementById('scoreSub').textContent = 'Teks terlalu pendek untuk dinilai secara adil.';
-    document.getElementById('confTier').textContent = 'Confidence: INSUFFICIENT_TEXT';
-    document.getElementById('forensicFlags').innerHTML = flags.join('');
-    document.getElementById('highlightOut').textContent = 'Minimal 50 kata prosa bersih agar hasil akurat.';
-    return;
-  }
 
   if (res.highTort > 0) flags.push(`<span class="chip high"><i class="dot"></i>Tortured Phrase (${res.highTort})</span>`);
   if (res.editorHits.length > 0) flags.push(`<span class="chip mid"><i class="dot"></i>Jejak Editor AI (${res.editorHits.length})</span>`);
@@ -2392,20 +2299,13 @@ function runDetect() {
   document.getElementById('pctBlend').textContent = res.pBlend + '%';
   document.getElementById('pctHuman').textContent = res.pHuman + '%';
 
-  document.getElementById('confTier').textContent = `Confidence: ${res.N < 100 ? 'LOW (50–99 kata)' : res.N < 150 ? 'TRIASE (100–149 kata)' : res.N < 300 ? 'GOOD (150–299 kata)' : 'HIGH (>=300 kata)'} · Lang: ${res.detectedLang.toUpperCase()} · CV: ${res.cv.toFixed(2)}`;
+  by('confTier').textContent=res.N+' kata dianalisis · '+res.detectedLang.toUpperCase()+(res.N<150?' · Teks pendek, tafsirkan dengan hati-hati':'');
   document.getElementById('forensicFlags').innerHTML = flags.join('');
 
   setGauge('gaugeArc', res.finalPct, res.finalPct < 30 ? '--green' : res.finalPct < 60 ? '--amber' : '--accent');
   document.getElementById('scoreNum').textContent = res.finalPct + '%';
   document.getElementById('scoreBadge').textContent = res.verdict;
-  document.getElementById('scoreSub').textContent = res.finalPct < 30
-    ? 'Profil ritme kalimat, variasi, atau jangkar empiris konsisten dengan tulisan manusia.'
-    : res.isToolEdited
-    ? 'Tanpa klise AI pasaran, namun struktur/ritme terpoles rapi (ala Paperpal/Grammarly/QuillBot) — bukan vonis AI penuh.'
-    : res.finalPct < 60
-    ? 'Campuran tulisan alami dengan beberapa frasa/struktur AI.'
-    : 'Konvergensi kuat pola AI halus/klise, ritme datar, atau minim jangkar empiris.';
-
+  by('scoreSub').textContent='Indeks pola AI dokumen · skala 0–99';
   [['Phrase', res.phraseScore], ['Tort', Math.max(res.tortScore, res.editorScore)], ['Dens', res.densAI], ['Struct', res.structAI], ['Burst', res.burstAI], ['Lex', res.lexAI]].forEach(([k, v]) => {
     document.getElementById('m'+k).textContent = v + '%'; document.getElementById('b'+k).style.width = v + '%';
   });
@@ -2471,72 +2371,83 @@ function runDetect() {
   if (mode === 'neural_browser') runBrowserNeuralAugment(res);
 }
 
-function exportForensicPdf() {
-  const txt = document.getElementById('inputText').value.trim();
-  if (!txt) { alert('Tempel dan analisis naskah terlebih dahulu sebelum mencetak PDF.'); return; }
-  if (document.getElementById('scoreNum').textContent === '—') runDetect();
-  window.print();
+const by=id=>document.getElementById(id);
+const scoreText=n=>n==null?'Tanpa skor':n+'%';
+let version=0,NEURAL_PIPE=null;
+const pristine=by('report').innerHTML;
+function resetReport(){
+ version++;
+ if(!by('report').hidden)by('report').innerHTML=pristine;
+ by('report').hidden=true;by('empty').hidden=false;by('pdf').disabled=true;
+ by('comparePanel').classList.add('hidden');
+ for(const id of ['cmpBeforeBox','cmpDiffBox'])by(id).replaceChildren();
+ by('cmpAfterText').value='';
+ LAST_DETECT_HTML={sentence:'',phrase:''};LAST_SENT_AUDIT=[];HIGHLIGHT_MODE='sentence';
+ const t=by('inputText').value.trim(),n=(t.match(/\S+/g)||[]).length;
+ by('basicStats').textContent=n+' kata · '+t.length+' karakter';
+ by('shortcuts').hidden=!!by('inputText').value;by('clear').hidden=!t;by('notice').textContent='';
+ by('neuralBar').hidden=by('engineMode').value==='fast';
+ by('progress').hidden=true;by('neuralStatus').textContent='Mode eksperimen. Pustaka dan model (sekitar 126 MB untuk model) diunduh saat pertama kali dipakai. Teks diproses di browser.';
 }
-
-// ================= v4.0 HYBRID NEURAL BROWSER LAYER (100% GRATIS) =================
-let NEURAL_PIPE = null;
-function onEngineModeChange() {
-  const mode = document.getElementById('engineMode').value;
-  const bar = document.getElementById('neuralBar');
-  const st = document.getElementById('neuralStatus');
-  if (mode === 'fast') { bar.classList.add('hidden'); return; }
-  bar.classList.remove('hidden');
-  st.innerHTML = '<strong>Hybrid Neural Browser (Transformers.js ONNX · Gratis 100%):</strong> Berjalan lokal di browser. Saat klik Analisis, model (~50 MB) diunduh 1&times; ke cache lalu digabung dengan 10 sinyal forensik lokal.';
+function replaceText(t){by('inputText').value=t;resetReport();by('inputText').focus()}
+async function pasteText(){
+ const id=version;
+ try{const t=await navigator.clipboard.readText();if(id===version)replaceText(t)}
+ catch{by('inputText').focus();by('notice').textContent='Gunakan Ctrl+V atau menu Tempel pada perangkat Anda.'}
 }
-
-function applyNeuralFusionUI(res, neuralPct, sourceLabel) {
-  let fused = Math.round(neuralPct * 0.58 + res.finalPct * 0.42);
-  if (res.eslGuardActive && res.phraseScore === 0) fused = Math.min(28, fused);
-  fused = Math.max(0, Math.min(99, fused));
-  const isToolEdited = (res.phraseScore === 0 && res.tortScore === 0 && fused >= 30 && fused < 60);
-  const verdict = fused < 30 ? 'Cenderung Ditulis Manusia' : isToolEdited ? 'Indikasi Polesan Alat / Hibrida' : fused < 60 ? 'Human-Blend / Campuran' : 'Indikasi Kuat AI / Neural AI';
-  setGauge('gaugeArc', fused, fused < 30 ? '--green' : fused < 60 ? '--amber' : '--accent');
-  document.getElementById('scoreNum').textContent = fused + '%';
-  document.getElementById('scoreBadge').textContent = verdict;
-  document.getElementById('scoreSub').textContent = `Fusi Hybrid: ${sourceLabel} (${neuralPct}%) + Forensik Lokal (${res.finalPct}%).`;
-  const flagsEl = document.getElementById('forensicFlags');
-  if (flagsEl) flagsEl.insertAdjacentHTML('afterbegin', `<span class="chip info"><i class="dot"></i>${escapeHtml(sourceLabel)}: ${neuralPct}% AI</span>`);
+by('txt').onchange=async e=>{
+ const file=e.target.files[0],id=version;if(!file)return;
+ try{const t=await file.text();if(id===version)replaceText(t)}catch{by('notice').textContent='Berkas tidak dapat dibaca.'}
+ e.target.value='';
+};
+by('inputText').oninput=resetReport;
+by('engineMode').onchange=by('langSelect').onchange=resetReport;
+resetReport();
+function exportForensicPdf(){if(!by('report').hidden&&!by('pdf').disabled)window.print()}
+function labelFor(n){return n<30?'Cenderung Manusia':n<60?'Campuran · perlu ditinjau':'Indikasi kuat AI'}
+function chunksFor(t){
+ // 440 UTF-8 bytes bound the number of byte-level BPE tokens, including room for special tokens.
+ const chunks=[];let part='',size=0;
+ for(const token of t.match(/\S+\s*|\s+/gu)||[]){
+  const bytes=new TextEncoder().encode(token).length;
+  if(size+bytes>440&&part){chunks.push(part);part='';size=0}
+  if(bytes>440){for(const c of token){const n=new TextEncoder().encode(c).length;if(size+n>440){chunks.push(part);part='';size=0}part+=c;size+=n}}
+  else{part+=token;size+=bytes}
+ }
+ if(part)chunks.push(part);
+ return chunks;
 }
-
-async function runBrowserNeuralAugment(res) {
-  const st = document.getElementById('neuralStatus');
-  const pw = document.getElementById('neuralProgWrap');
-  const pb = document.getElementById('neuralProgBar');
-  try {
-    pw.classList.remove('hidden');
-    if (!NEURAL_PIPE) {
-      st.innerHTML = '<strong>Mengunduh Model Neural AI di Browser (1× saja, otomatis tersimpan di cache)...</strong>';
-      const mod = await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.4.0');
-      mod.env.allowLocalModels = false;
-      NEURAL_PIPE = await mod.pipeline('text-classification', 'Xenova/roberta-base-openai-detector', {
-        progress_callback: (p) => {
-          if (p && typeof p.progress === 'number') {
-            pb.style.width = Math.round(p.progress) + '%';
-            st.innerHTML = `<strong>Memuat Neural Browser (${p.file || 'model'}): ${Math.round(p.progress)}%</strong>`;
-          }
-        }
-      });
-    }
-    st.innerHTML = '<strong>Menjalankan inferensi Neural AI lokal di browser...</strong>';
-    const chunks = res.prose.match(/[\s\S]{1,1400}/g) || [res.prose];
-    let aiProbSum = 0;
-    for (const ch of chunks.slice(0, 4)) {
-      const out = await NEURAL_PIPE(ch, { top_k: 2 });
-      const fakeObj = out.find(x => /fake|ai|generated|label_1/i.test(x.label));
-      aiProbSum += fakeObj ? fakeObj.score : (1 - (out[0]?.score || 0.5));
-    }
-    const neuralPct = Math.round((aiProbSum / Math.min(4, chunks.length)) * 100);
-    pb.style.width = '100%';
-    st.innerHTML = `<strong>Neural Browser Selesai:</strong> Skor Neural <strong>${neuralPct}%</strong> digabung dengan Forensik Lokal (${res.finalPct}%).`;
-    applyNeuralFusionUI(res, neuralPct, 'Neural Browser');
-  } catch (err) {
-    st.innerHTML = `<strong style="color:var(--accent)">Neural Browser gagal dimuat:</strong> ${escapeHtml(err.message || String(err))} — menggunakan hasil Forensik Lokal (${res.finalPct}%).`;
-  }
+async function runBrowserNeuralAugment(res){
+ const id=version,st=by('neuralStatus'),bar=by('progress');
+ by('pdf').disabled=true;bar.hidden=false;bar.value=0;st.textContent='Memuat model neural…';
+ try{
+ if(!NEURAL_PIPE){
+ const mod=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.4.0');
+ if(id!==version)return;
+ mod.env.allowLocalModels=false;
+ NEURAL_PIPE=await mod.pipeline('text-classification','onnx-community/roberta-base-openai-detector-ONNX',{dtype:'q8'});
+ }
+ const parts=chunksFor(res.prose);let sum=0,weight=0;
+ for(const [i,t] of parts.entries()){
+ if(id!==version)return;
+ st.textContent='Analisis neural · bagian '+(i+1)+' dari '+parts.length;
+ const out=await NEURAL_PIPE(t,{top_k:2,truncation:true});
+ if(id!==version)return;
+ const fake=out.find(o=>/^fake$/i.test(o.label));
+ if(!Number.isFinite(fake?.score))throw Error('Label tidak dikenali');
+ sum+=fake.score*t.length;weight+=t.length;bar.value=100*(i+1)/parts.length;
+ }
+ const neural=Math.round(100*sum/weight);
+ // Treat the neural estimate as secondary evidence. Avoid unvalidated Indonesian fusion.
+ const w=res.detectedLang==='en' ? 0.25 : 0;
+ let n=Math.min(99,Math.round(res.finalPct*(1-w)+neural*w));
+ if(res.eslGuardActive&&!res.phraseScore)n=Math.min(28,n);
+ setGauge('gaugeArc',n,n<30?'--green':n<60?'--amber':'--accent');
+ by('scoreNum').textContent=n+'%';by('scoreBadge').textContent=labelFor(n);
+ st.textContent='Selesai · '+parts.length+' bagian prosa diperiksa.';
+ by('scoreSub').textContent='Lokal '+res.finalPct+' · Neural '+neural+' · '+parts.length+' bagian. '+(w?'Bobot neural eksperimental 25%.':'Neural hanya pembanding untuk bahasa Indonesia.');
+ }catch(e){if(id===version){st.textContent='Model tidak tersedia. Hasil memakai analisis lokal.';by('scoreSub').textContent='Indeks lokal · analisis neural tidak tersedia.'}}
+ finally{if(id===version){bar.hidden=true;by('pdf').disabled=false}}
 }
 
 
@@ -2561,7 +2472,7 @@ function importPatterns(ev) {
       if (Array.isArray(d.bahasa_inggris)) LLM_PATTERNS.en = d.bahasa_inggris.map(x => ({phrase:x.pola||x.phrase, weight:x.bobot||x.weight||3, suggest:x.suggest||''}));
       if (Array.isArray(d.id_patterns)) LLM_PATTERNS.id = d.id_patterns.map(x => ({phrase:x.phrase||x.pattern, weight:x.weight||3, suggest:x.suggest||x.suggestion||''}));
       if (Array.isArray(d.en_patterns)) LLM_PATTERNS.en = d.en_patterns.map(x => ({phrase:x.phrase||x.pattern, weight:x.weight||3, suggest:x.suggest||x.suggestion||''}));
-      document.getElementById('patternCount').textContent = `Diperbarui: ${LLM_PATTERNS.id.length} ID \u00B7 ${LLM_PATTERNS.en.length} EN`;
+      resetReport();document.getElementById('patternCount').textContent = `Diperbarui: ${LLM_PATTERNS.id.length} ID \u00B7 ${LLM_PATTERNS.en.length} EN`;
       runDetect();
     } catch (e) { alert('JSON tidak valid: ' + e.message); }
   };
@@ -2660,7 +2571,7 @@ const STYLE_RULES = {
 
 function computeScoreOnly(raw) {
   const r = analyzeTextV3(raw);
-  return r.abstain ? 0 : r.finalPct;
+  return r.abstain ? null : r.finalPct;
 }
 
 function runQuickParaphraseCompare() {
@@ -2678,9 +2589,9 @@ function runQuickParaphraseCompare() {
   const diff = beforeScore - afterScore;
 
   document.getElementById('comparePanel').classList.remove('hidden');
-  document.getElementById('cmpBeforeScore').textContent = beforeScore + '% AI';
-  document.getElementById('cmpAfterScore').textContent = afterScore + '% AI';
-  document.getElementById('cmpDeltaBadge').textContent = diff > 0 ? `Skor turun -${diff}%` : `Perubahan ${diff}%`;
+  document.getElementById('cmpBeforeScore').textContent = scoreText(beforeScore);
+  document.getElementById('cmpAfterScore').textContent = scoreText(afterScore);
+  by('cmpDeltaBadge').textContent=beforeScore==null||afterScore==null?'Tidak dapat dibandingkan':'Perubahan '+(diff<0?'+':'')+(-diff)+' poin';
   document.getElementById('cmpBeforeBox').innerHTML = LAST_DETECT_HTML.sentence || escapeHtml(raw);
   document.getElementById('cmpAfterText').value = out;
   const diffEl = document.getElementById('cmpDiffBox');
@@ -2748,7 +2659,7 @@ function runRewrite() {
   document.getElementById('rwChangesCount').textContent = `${changes} penyesuaian otomatis diterapkan`;
   const bSc = computeScoreOnly(src), aSc = computeScoreOnly(out);
   const deltaEl = document.getElementById('rwScoreDelta');
-  if (deltaEl) deltaEl.textContent = `Skor AI: ${bSc}% -> ${aSc}% (Fakta utuh)`;
+  if (deltaEl) deltaEl.textContent='Indeks lokal '+scoreText(bSc)+' → '+scoreText(aSc);
   const rwDiffSheet = document.getElementById('rwDiffSheet'), rwDiffBox = document.getElementById('rwDiffBox');
   if (rwDiffSheet && rwDiffBox) {
     rwDiffSheet.classList.remove('hidden');
@@ -2797,7 +2708,7 @@ function fixAllEydv() {
   let t = document.getElementById('inputText').value; if (!t.trim()) return;
   EYDV_ID.forEach(e => { t = t.replace(new RegExp('\\b' + escapeRe(e.salah) + '\\b', 'gi'), e.baku); });
   WORDY_ID.forEach(w => { t = t.replace(new RegExp('\\b' + escapeRe(w.wordy) + '\\b', 'gi'), w.concise); });
-  document.getElementById('inputText').value = t; checkResearch();
+  document.getElementById('inputText').value = t; resetReport(); checkResearch();
 }
 function buildResearchPrompt() {
   const topic = document.getElementById('ktiTopic').value.trim() || '[ISI TOPIK PENELITIAN]';
